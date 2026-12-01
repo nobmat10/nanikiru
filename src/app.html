@@ -412,6 +412,18 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
     for (let x = Math.max(base, t - 2); x <= Math.min(base + 8, t + 2); x++) if (x !== t && c[x]) return false;
     return true;
   }
+  // 同じ牌4枚が「カンするのが自然な形」か（字牌、または前後2つ以内に同じ種類の数牌がない）
+  function kanLike(c) {
+    for (let t = 0; t < 34; t++) {
+      if (c[t] !== 4) continue;
+      if (t >= 27) return true;
+      const base = t - (t % 9);
+      let linked = false;
+      for (let x = Math.max(base, t - 2); x <= Math.min(base + 8, t + 2); x++) if (x !== t && c[x]) linked = true;
+      if (!linked) return true;
+    }
+    return false;
+  }
   function generate(mode) {
     for (let tries = 0; tries < 5000; tries++) {
       const target = mode === "mix" ? (Math.random() < .6 ? 1 : 2) : mode === "s1" ? 1 : 2;
@@ -439,7 +451,7 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
       }
       let g = 0;
       while (n < 14 && g++ < 200) take(pool[rnd(pool.length)]);
-      if (n < 14 || shanten(c) !== target) continue;
+      if (n < 14 || kanLike(c) || shanten(c) !== target) continue;
 
       const ind = (() => { for (;;) { const i = rnd(34); if (wall[i] > 0) { wall[i]--; return i; } } })();
       const seen = c.slice(); seen[ind]++;
