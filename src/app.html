@@ -19,6 +19,11 @@
   --accent-soft: #f4e8c9;
   --good: #1f7a49;
   --bad: #b23b2b;
+  --seal: #c4321c;
+  --gold: #e3b54a;
+  --rim: #3b2418;
+  --rim-hi: #7a5038;
+  --paper: #f7efdd;
   --font-ui: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   --font-tile: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
@@ -27,6 +32,7 @@
     --bg: #0f1411; --surface: #18201b; --fg: #e5ece6; --muted: #97a59b; --line: #2a3430;
     --felt: #1a4a3a; --felt-deep: #0c271e; --felt-fg: #e4ede7; --felt-dim: rgba(228, 237, 231, .6);
     --accent: #e2b24f; --accent-soft: #352b14; --good: #5cc68c; --bad: #ee7c68;
+    --seal: #d84a30; --rim: #24150f; --rim-hi: #4a3022;
     color-scheme: dark;
   }
 }
@@ -34,6 +40,7 @@
   --bg: #0f1411; --surface: #18201b; --fg: #e5ece6; --muted: #97a59b; --line: #2a3430;
   --felt: #1a4a3a; --felt-deep: #0c271e; --felt-fg: #e4ede7; --felt-dim: rgba(228, 237, 231, .6);
   --accent: #e2b24f; --accent-soft: #352b14; --good: #5cc68c; --bad: #ee7c68;
+  --seal: #d84a30; --rim: #24150f; --rim-hi: #4a3022;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -50,12 +57,14 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
 
 /* 上部 */
 .top { display: flex; align-items: center; gap: 12px; }
-.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo { width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; background: var(--seal); color: var(--paper); font-family: var(--font-tile); font-weight: 800; font-size: 20px; line-height: 1; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3.5px rgba(247, 239, 221, .7); }
+.brand-text { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
 h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-height: 1.1; margin: 0; letter-spacing: .06em; }
 .tagline { font-size: 12px; color: var(--muted); }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
-.lang button { border: 0; background: none; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.lang button { border: 0; background: none; font-size: 12px; font-weight: 700; padding: 3px 10px; white-space: nowrap; border-radius: 999px; cursor: pointer; color: var(--muted); }
 .lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .icon-btn { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; }
 .icon-btn[aria-expanded="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -87,9 +96,13 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
 
 /* 卓 */
 .table {
-  background: radial-gradient(120% 90% at 50% 20%, var(--felt), var(--felt-deep));
-  color: var(--felt-fg); border-radius: 16px; padding: 16px 16px 20px;
-  display: grid; gap: 14px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.22), inset 0 -18px 40px rgba(0,0,0,.18);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 25%, var(--felt), var(--felt-deep));
+  color: var(--felt-fg); border-radius: 18px; padding: 16px 16px 20px;
+  border: 7px solid var(--rim);
+  display: grid; gap: 10px;
+  box-shadow: 0 0 0 1px var(--rim-hi), inset 0 2px 0 rgba(0,0,0,.35), inset 0 -22px 44px rgba(0,0,0,.22), 0 10px 24px -14px rgba(0,0,0,.5);
 }
 .table-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .prompt { font-family: var(--font-tile); font-weight: 800; font-size: 22px; letter-spacing: .08em; margin: 0; line-height: 1.2; }
@@ -97,17 +110,59 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
 .chip { border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 1px 10px; color: var(--felt-dim); }
 .dora { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--felt-dim); letter-spacing: .06em; flex-shrink: 0; }
 .dora .tsvg { width: 26px; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
-.hand { display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding-top: 14px; min-height: 60px; }
+.hand { display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding-top: 10px; min-height: 60px; }
 .tile {
   --w: min(56px, calc((100vw - 86px) / 14.4));
   width: var(--w); padding: 0; border: 0; background: none; cursor: pointer; flex-shrink: 0;
-  transition: transform .14s ease; filter: drop-shadow(0 2px 2px rgba(0,0,0,.38));
+  transition: transform .18s cubic-bezier(.3, .7, .4, 1.5), filter .18s, opacity .25s;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.38));
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
 .tile .tsvg { display: block; width: 100%; }
-.tile:hover:not(:disabled) { transform: translateY(-5px); }
 .tile:disabled { cursor: default; }
-.tile.chosen { transform: translateY(-12px); }
-.tile.best .tsvg { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 6px; }
+@media (hover: hover) {
+  .tile:hover:not(:disabled) { transform: translateY(-7px); filter: drop-shadow(0 8px 6px rgba(0,0,0,.32)); }
+}
+.tile:active:not(:disabled) { transform: translateY(-4px) scale(.96); transition-duration: .06s; }
+.tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.hand.answered .tile { opacity: .7; }
+.hand.answered .tile.best { opacity: 1; transform: translateY(-6px); }
+.tile.gone { opacity: .14 !important; filter: none; transform: none !important; }
+.tile.best .tsvg { outline: 2.5px solid var(--gold); outline-offset: 1px; border-radius: 6px; }
+.hand.deal .tile { animation: deal .36s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(var(--i) * 20ms); }
+@keyframes deal { from { opacity: 0; transform: translateY(-14px) rotate(-2deg); } }
+.fresh .tile.best:not(.gone) .tsvg { animation: glow .9s .55s 2 ease-in-out; }
+@keyframes glow { 50% { outline-offset: 5px; outline-color: rgba(227, 181, 74, .25); } }
+
+/* 河（切った牌の置き場）と判定の印 */
+.pond { --pw: min(46px, calc((100vw - 40px) / 9)); position: relative; display: flex; justify-content: center; align-items: center; min-height: calc(var(--pw) * 1.4 + 12px); }
+.slot { width: var(--pw); aspect-ratio: 60 / 84; border: 1.5px dashed rgba(233, 240, 234, .28); border-radius: 7px; position: relative; transition: border-color .2s; }
+.slot.filled { border-color: transparent; }
+.slot .tsvg { display: block; width: 100%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); transform: rotate(var(--rot, 0deg)); }
+.slot.flying .tsvg { visibility: hidden; }
+.slot.land .tsvg { animation: land .26s ease-out; }
+@keyframes land { 0% { transform: rotate(var(--rot, 0deg)) scale(1.1); } 55% { transform: rotate(var(--rot, 0deg)) scale(.95); } 100% { transform: rotate(var(--rot, 0deg)) scale(1); } }
+.flight { position: fixed; z-index: 50; pointer-events: none; margin: 0; transform-origin: 0 0; filter: drop-shadow(0 10px 8px rgba(0,0,0,.4)); }
+.flight .tsvg { display: block; width: 100%; }
+.seal { position: absolute; left: calc(50% + var(--pw) / 2 + 16px); top: 50%; transform: translateY(-50%); display: grid; justify-items: center; gap: 4px; pointer-events: none; }
+.stamp {
+  position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--paper); color: var(--seal); border: 3px solid currentColor;
+  box-shadow: inset 0 0 0 2.5px var(--paper), inset 0 0 0 4px currentColor, 0 4px 10px rgba(0,0,0,.35);
+  font-family: var(--font-tile); font-weight: 800; font-size: 18px; line-height: 1; letter-spacing: .04em; rotate: -12deg;
+}
+.stamp.en { font-size: 15px; }
+.stamp.ng { color: #3d4a5c; width: 48px; height: 48px; font-size: 24px; rotate: 8deg; }
+.stamp.ok::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--seal); opacity: 0; }
+.streak-cap { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: .04em; white-space: nowrap; }
+.fresh .stamp { animation: stamp .5s cubic-bezier(.2, .9, .3, 1.25) .4s both; }
+.fresh .stamp.ok::after { animation: burst .7s ease-out .64s; }
+.fresh .streak-cap { animation: pop .3s ease-out .85s both; }
+.fresh.okv .table { animation: thump .22s ease-out .6s; }
+@keyframes stamp { 0% { opacity: 0; transform: scale(2.2); } 55% { opacity: 1; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes burst { 0% { opacity: .8; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes thump { 40% { transform: translateY(2px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(4px); } }
 .tile.drawn { margin-left: calc(var(--w) * .4); }
 .tsvg text { font-family: var(--font-tile); font-weight: 800; }
 .handmsg { margin: 0; padding: 20px 8px; text-align: center; color: var(--felt-dim); }
@@ -120,7 +175,14 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
 .mark.wait { color: var(--muted); font-size: 17px; font-family: var(--font-ui); font-weight: 700; }
 .verdict p { margin: 0; min-width: 0; flex: 1 1 260px; font-size: 14px; }
 .rnote { display: block; font-size: 12px; color: var(--muted); }
-.btn { font-weight: 700; background: var(--fg); color: var(--bg); border: 0; border-radius: 999px; padding: 9px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.fresh .mark, .fresh .verdict p, .fresh .verdict .btn { animation: pop .32s ease-out .5s both; }
+.fresh.okv #sStreak, .fresh.okv #sOk { animation: bump .5s ease-out .7s; }
+@keyframes bump { 40% { transform: scale(1.25); color: var(--good); } }
+.stat b { transform-origin: center; }
+.fresh .row:not(.head) { animation: pop .3s ease-out both; animation-delay: calc(.55s + var(--i) * 35ms); }
+.btn { font-weight: 700; background: var(--felt); color: var(--felt-fg); border: 0; border-radius: 999px; padding: 9px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { background: var(--felt-deep); }
+.btn:active { transform: scale(.97); }
 .btn kbd { font-family: inherit; font-weight: 400; opacity: .55; font-size: 11px; }
 
 /* 検討表 */
@@ -150,9 +212,11 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
 .about p { margin: 8px 0 0; max-width: 68ch; }
 
 @media (max-width: 640px) {
-  h1 { font-size: 22px; }
+  h1 { font-size: 20px; white-space: nowrap; }
+  .logo { width: 28px; height: 28px; font-size: 17px; }
+  .lang button { padding: 3px 8px; }
   .tagline { display: none; }
-  .table { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); border-radius: 0; padding: 14px max(6px, env(safe-area-inset-right, 0px)) 18px max(6px, env(safe-area-inset-left, 0px)); }
+  .table { border-inline: 0; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); border-radius: 0; padding: 14px max(6px, env(safe-area-inset-right, 0px)) 18px max(6px, env(safe-area-inset-left, 0px)); }
   .table-head { padding-inline: 8px; }
   .meta { padding-inline: 8px; }
   .tile { --w: min(56px, calc((100vw - 40px) / 14.4)); }
@@ -162,14 +226,18 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
   .row .dt { grid-area: dt; align-self: start; } .row .sh { grid-area: sh; } .row .uk { grid-area: uk; }
   .row .eff { grid-area: eff; padding-top: 4px; } .row .two { grid-area: two; }
 }
-@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 
-<div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#efe6d0"/></linearGradient></defs></svg>
+<div class="wrap" id="wrap">
   <header class="top">
     <div class="brand">
-      <h1 id="appTitle">何切る道場</h1>
-      <span class="tagline" data-i="tagline"></span>
+      <span class="logo" aria-hidden="true">切</span>
+      <div class="brand-text">
+        <h1 id="appTitle">何切る道場</h1>
+        <span class="tagline" data-i="tagline"></span>
+      </div>
     </div>
     <div class="tools">
       <div class="lang" id="langSeg" role="group" aria-label="Language">
@@ -219,6 +287,7 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
       <div class="dora"><span data-i="dora"></span><span id="dora"></span></div>
     </div>
     <div class="meta" id="meta"></div>
+    <div class="pond" aria-hidden="true"><span class="slot" id="slot"></span><div class="seal" id="seal"></div></div>
     <div class="hand" id="hand"></div>
   </section>
 
@@ -289,7 +358,7 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
     return `<text x="30" y="52" text-anchor="middle" font-size="38" fill="${col}">${"東南西北白發中"[k]}</text>`;
   }
   const tileSVG = t =>
-    `<svg class="tsvg" viewBox="0 0 60 84" aria-hidden="true"><rect x=".5" y="6" width="59" height="77.5" rx="7" fill="${P.back}"/><rect x=".5" y=".5" width="59" height="77" rx="7" fill="${P.face}" stroke="${P.edge}"/>${glyph(t)}</svg>`;
+    `<svg class="tsvg" viewBox="0 0 60 84" aria-hidden="true"><rect x=".5" y="6" width="59" height="77.5" rx="7" fill="${P.back}"/><rect x=".5" y=".5" width="59" height="77" rx="7" fill="url(#tf)" stroke="${P.edge}"/>${glyph(t)}</svg>`;
 
   // ---------- 向聴数 ----------
   const suitCache = new Map(), honorCache = new Map();
@@ -490,7 +559,7 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
       emptyRows: "打牌すると、打牌ごとの向聴数・有効牌・二手先の受け入れがここに並びます。",
       noReview: "復習する問題はありません。新規で間違えた問題がここにたまります。",
       genFail: "問題を作れませんでした。もう一度お試しください。",
-      ok: "正解", ng: "不正解", next: "次の問題",
+      ok: "正解", ng: "不正解", next: "次の問題", sealOk: "正解", streakCap: "{0}連続",
       msgOk: "打{0}：{1}、受け入れ{2}種{3}枚", msgOkTwo: "、二手先平均{0}枚",
       msgBack: "打{0}は{1}に戻ります。最善は打{2}（{3}種{4}枚）。",
       msgBest: "最善は打{0}。", diffUk: "受け入れ {0}枚 対 {1}枚。", diffTwo: "二手先平均 {0} 対 {1}。",
@@ -515,7 +584,7 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
       emptyRows: "After you discard, every option is listed here with shanten, effective tiles and 2-step ukeire.",
       noReview: "Nothing to review. Hands you miss in New collect here.",
       genFail: "Couldn't build a hand. Please try again.",
-      ok: "Correct", ng: "Not quite", next: "Next hand",
+      ok: "Correct", ng: "Not quite", next: "Next hand", sealOk: "BEST", streakCap: "{0} in a row",
       msgOk: "Discard {0}: {1}, ukeire {3} tiles in {2} kinds", msgOkTwo: ", 2-step average {0}",
       msgBack: "Discarding {0} drops back to {1}. Best: {2} ({4} tiles in {3} kinds).",
       msgBest: "Best: {0}. ", diffUk: "Ukeire {0} vs {1} tiles.", diffTwo: "2-step average {0} vs {1}.",
@@ -547,7 +616,9 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
   // 復習リスト：間違えた問題を古い順に並べ、正解したら外し、また間違えたら末尾へ回す
   const reviews = store.get("nanikiru-review", []);
   const saveReviews = () => store.set("nanikiru-review", reviews);
-  let prob = null, answered = null, reviewNote = null;
+  let prob = null, answered = null, reviewNote = null, answeredIdx = -1, freshTimer = null, dealTimer = null;
+  const reduceMotion = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 
   const $ = id => document.getElementById(id);
   const t = (k, ...a) => (I18N[prefs.lang][k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i]);
@@ -584,10 +655,15 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
   }
 
   function newProblem() {
-    answered = null; reviewNote = null;
+    answered = null; reviewNote = null; answeredIdx = -1;
+    clearTimeout(freshTimer); $("wrap").classList.remove("fresh", "okv");
     prob = prefs.play === "review" ? fromReview() : generate(prefs.mode);
     if (prob) setTimeout(() => { if (prob && !prob.ev) prob.ev = evaluate(prob.c, prob.seen, true); }, 40);
     renderAll();
+    // 配牌の演出（左から順に並ぶ）
+    const h = $("hand");
+    h.classList.remove("deal"); void h.offsetWidth; h.classList.add("deal");
+    clearTimeout(dealTimer); dealTimer = setTimeout(() => h.classList.remove("deal"), 900);
   }
 
   // 問題・判定・検討表を今の言語と状態で描き直す
@@ -598,6 +674,7 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
       $("meta").innerHTML = "";
       $("verdict").innerHTML = "";
       $("rows").innerHTML = `<p class="empty">${t("emptyRows")}</p>`;
+      renderPond();
       return;
     }
     $("dora").innerHTML = tileSVG(prob.ind);
@@ -605,6 +682,7 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
       (prob.reviewId ? `<span class="chip">${t("revLeft", reviews.length)}</span>` : "");
     if (answered) { renderResult(); return; }
     renderHand();
+    renderPond();
     $("verdict").innerHTML = `<span class="mark wait">${t("waitMark")}</span><p>${t("waitText")}</p>`;
     $("rows").innerHTML = `<p class="empty">${t("emptyRows")}</p>`;
   }
@@ -616,14 +694,50 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
     tiles.push(prob.drawn);
     const best = answered ? new Set(bestSet().map(r => r.d)) : new Set();
     // 同じ牌が複数あるときは、ツモ牌を優先し、なければ手牌の右端の1枚を持ち上げる
-    const chosenIdx = !answered ? -1 : answered.d === prob.drawn ? 13 : tiles.slice(0, 13).lastIndexOf(answered.d);
+    const chosenIdx = !answered ? -1 : tiles[answeredIdx] === answered.d ? answeredIdx : answered.d === prob.drawn ? 13 : tiles.slice(0, 13).lastIndexOf(answered.d);
+    $("hand").classList.toggle("answered", !!answered);
     $("hand").innerHTML = tiles.map((x, idx) => {
       const isDrawn = idx === 13;
       let cls = "tile" + (isDrawn ? " drawn" : "");
       if (answered && best.has(x)) cls += " best";
-      if (idx === chosenIdx) cls += " chosen";
-      return `<button type="button" class="${cls}" data-t="${x}" aria-label="${t(isDrawn ? "ariaDrawn" : "aria", name(x))}" ${answered ? "disabled" : ""}>${tileSVG(x)}</button>`;
+      if (idx === chosenIdx) cls += " gone";
+      return `<button type="button" class="${cls}" style="--i:${idx}" data-t="${x}" data-idx="${idx}" aria-label="${t(isDrawn ? "ariaDrawn" : "aria", name(x))}" ${answered ? "disabled" : ""}>${tileSVG(x)}</button>`;
     }).join("");
+  }
+
+  // 河に切った牌と判定の印を置く
+  function renderPond() {
+    const slot = $("slot"), seal = $("seal");
+    if (!answered) { slot.innerHTML = ""; slot.className = "slot"; seal.innerHTML = ""; return; }
+    const ok = bestSet().some(r => r.d === answered.d);
+    slot.className = "slot filled";
+    slot.style.setProperty("--rot", (prob.c.reduce((a, v, i) => a + v * i, 0) % 7 - 3) + "deg");
+    slot.innerHTML = tileSVG(answered.d);
+    const cap = ok && st.streak >= 2 && !prob.reviewId ? `<span class="streak-cap">${t("streakCap", st.streak)}</span>` : "";
+    seal.innerHTML = ok ? `<span class="stamp ok${prefs.lang === "en" ? " en" : ""}">${t("sealOk")}</span>${cap}` : `<span class="stamp ng">✕</span>`;
+  }
+
+  // 手牌から河へ牌が飛ぶ演出
+  function fly(fromEl) {
+    const slot = $("slot");
+    if (!fromEl || reduceMotion() || !fromEl.getBoundingClientRect) { slot.classList.add("land"); return; }
+    const a = fromEl.getBoundingClientRect();
+    slot.classList.add("flying");
+    const b = slot.getBoundingClientRect();
+    const el = document.createElement("div");
+    el.className = "flight";
+    el.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px`;
+    el.innerHTML = tileSVG(answered.d);
+    document.body.appendChild(el);
+    const k = b.width / a.width, dx = b.left - a.left, dy = b.top - a.top;
+    const rot = getComputedStyle(slot).getPropertyValue("--rot") || "0deg";
+    const anim = el.animate([
+      { transform: "translate(0,0) scale(1) rotate(0deg)" },
+      { transform: `translate(${dx * .45}px, ${dy * .55 - 26}px) scale(${(1 + k) / 2 * 1.12}) rotate(-6deg)`, offset: .5 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${k}) rotate(${rot})` },
+    ], { duration: 420, easing: "cubic-bezier(.3, .6, .3, 1)" });
+    const done = () => { el.remove(); slot.classList.remove("flying"); slot.classList.add("land"); };
+    anim.onfinish = done; anim.oncancel = done;
   }
 
   function metric(r) { return prefs.judge === "two" ? r.two : r.uk; }
@@ -634,10 +748,11 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
     return cand.filter(r => metric(r) === top);
   }
 
-  function answer(d) {
+  function answer(d, fromEl) {
     if (answered || !prob) return;
     if (!prob.ev) prob.ev = evaluate(prob.c, prob.seen, true);
     answered = prob.ev.res.find(r => r.d === d);
+    answeredIdx = fromEl ? Number(fromEl.dataset.idx) : -1;
     const ok = bestSet().some(r => r.d === d);
     if (prob.reviewId) {
       // 復習の解答は成績に数えず、復習リストだけを更新する
@@ -661,11 +776,18 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
     }
     saveReviews();
     renderStats();
+    const w = $("wrap");
+    w.classList.remove("fresh", "okv"); void w.offsetWidth;
+    w.classList.add("fresh"); if (ok) w.classList.add("okv");
+    clearTimeout(freshTimer); freshTimer = setTimeout(() => w.classList.remove("fresh", "okv"), 2600);
     renderResult();
+    fly(fromEl);
+    buzz(ok ? [12, 60, 24] : 10);
   }
 
   function renderResult() {
     renderHand();
+    renderPond();
     const { res, minS } = prob.ev;
     const best = bestSet();
     const bestIds = new Set(best.map(r => r.d));
@@ -687,10 +809,10 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
 
     const sorted = res.slice().sort((a, b) => a.s - b.s || (metric(b) ?? -1) - (metric(a) ?? -1) || b.uk - a.uk);
     const head = `<div class="row head"><span>${t("hDiscard")}</span><span>${t("hSh")}</span><span>${t("hUk")}</span><span>${t("hEff")}</span><span style="text-align:right">${t("hTwo")}</span></div>`;
-    $("rows").innerHTML = head + sorted.map(r => {
+    $("rows").innerHTML = head + sorted.map((r, i) => {
       const isB = bestIds.has(r.d), isY = r.d === answered.d;
       const badges = (isB ? `<span class="badge b">${t("best")}</span>` : "") + (isY ? `<span class="badge y">${t("you")}</span>` : "");
-      return `<div class="row${isB ? " isbest" : ""}">
+      return `<div class="row${isB ? " isbest" : ""}" style="--i:${Math.min(i, 12)}">
         <span class="dt">${tileSVG(r.d)}</span>
         <span class="sh">${shLabel(r.s)}<small>${t("discard", name(r.d))}</small>${badges ? `<span class="badges">${badges}</span>` : ""}</span>
         <span class="uk"><b>${r.uk}</b>${t("unit")}<span>${t("kinds", r.list.length)}</span></span>
@@ -702,7 +824,7 @@ h1 { font-family: var(--font-tile); font-weight: 800; font-size: 26px; line-heig
 
   $("hand").addEventListener("click", e => {
     const b = e.target.closest(".tile");
-    if (b && !b.disabled) answer(Number(b.dataset.t));
+    if (b && !b.disabled) answer(Number(b.dataset.t), b);
   });
   $("setBtn").addEventListener("click", () => {
     const open = $("settings").hidden;

@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")"
 python3 - <<'PY'
 src = open("src/app.html", encoding="utf-8").read()
-cut = src.index('<div class="wrap">')
+cut = src.index('<svg width="0"')
 head_part, body_part = src[:cut], src[cut:]
 url = "https://nobmat10.github.io/nanikiru/"
 desc = "麻雀牌のビジュアルで解く何切る問題。打牌ごとに向聴数・受け入れ・二手先の受け入れを比較できます。"
