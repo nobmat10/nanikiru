@@ -1,0 +1,161 @@
+<title>何切る道場 英語圏ローンチ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=BIZ+UDPGothic:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: 一列。準備の状態→決めてほしいこと→投稿の下書き（英文はそのまま使えるようコピーボタン付き）→投稿先。競合マップと同じ配色 */
+:root {
+  --bg: #f3f5f2; --surface: #ffffff; --fg: #1d2620; --muted: #5d6b62; --line: #d6ddd7;
+  --felt: #1f6b4a; --felt-soft: #e3efe8; --shu: #c23b2a; --shu-soft: #f8e6e2; --warn: #9a6a00; --warn-soft: #f7efd9;
+  --display: "Shippori Antique B1", "Hiragino Mincho ProN", serif;
+  --body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --en: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121815; --surface: #1a221e; --fg: #e4ebe6; --muted: #9aa9a0; --line: #2e3a33;
+  --felt: #5fbf92; --felt-soft: #1d3329; --shu: #ef7a68; --shu-soft: #3a211d; --warn: #e2b04a; --warn-soft: #332a14; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121815; --surface: #1a221e; --fg: #e4ebe6; --muted: #9aa9a0; --line: #2e3a33;
+  --felt: #5fbf92; --felt-soft: #1d3329; --shu: #ef7a68; --shu-soft: #3a211d; --warn: #e2b04a; --warn-soft: #332a14; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.75; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 34px; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.4; }
+h1 { font-size: 28px; } h2 { font-size: 21px; } h3 { font-size: 16px; margin: 0; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.meta { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.sub { color: var(--muted); font-size: 13px; }
+a { color: var(--felt); }
+
+.lead { background: var(--felt-soft); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.line { font-family: var(--en); font-size: 18px; font-weight: 600; line-height: 1.5; }
+
+.check { display: flex; flex-direction: column; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.row { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); align-items: start; }
+.row:last-child { border-bottom: 0; }
+.st { font-size: 11px; font-weight: 700; text-align: center; border-radius: 99px; padding: 2px 0; }
+.st.ok { background: var(--felt-soft); color: var(--felt); }
+.st.todo { background: var(--warn-soft); color: var(--warn); }
+.st.ask { background: var(--shu-soft); color: var(--shu); }
+.row p.sub { margin-top: 2px; }
+
+.ask { border: 2px solid var(--shu); border-radius: 6px; padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+.opt { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-size: 14px; }
+.opt b.k { font-family: var(--display); color: var(--shu); font-weight: 400; font-size: 17px; line-height: 1.4; }
+.rec { font-size: 11px; font-weight: 700; color: var(--shu); margin-left: 6px; }
+
+.draft { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; min-width: 0; }
+.draft header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.draft header span { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.copy { font: inherit; font-size: 12px; font-weight: 700; color: var(--felt); background: var(--felt-soft); border: 0; border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+.copy:focus-visible { outline: 2px solid var(--felt); outline-offset: 2px; }
+pre { margin: 0; padding: 14px; font-family: var(--en); font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+.ja { padding: 0 14px 14px; font-size: 13px; color: var(--muted); }
+
+ul.where { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <p class="meta">マーケティング室 ・ 2026年12月1日</p>
+    <h1>英語圏ローンチの準備</h1>
+    <p class="sub">競合マップで「英語圏を先に」と決まったので、投稿の下書きと、出す前に直す所をまとめました。</p>
+  </header>
+
+  <section class="lead">
+    <p class="meta">英語での一言（売り文句）</p>
+    <p class="line">The free discard trainer that shows 2-step ukeire for every option.</p>
+    <p class="sub">英語の無料ツールはどれも受け入れ枚数だけ。「二手先まで全候補を見せる」を正面に立てます。</p>
+  </section>
+
+  <section>
+    <h2>出す前の状態</h2>
+    <div class="check">
+      <div class="row"><span class="st ok">できてる</span><div><p>英語の画面</p><p class="sub">日本語以外のブラウザでは自動で英語。<code>#en</code> 付きのリンクでも英語で開く。</p></div></div>
+      <div class="row"><span class="st ok">できてる</span><div><p>スマホ対応・登録不要・広告なし</p><p class="sub">投稿でそのまま売りにできる。</p></div></div>
+      <div class="row"><span class="st todo">直す</span><div><p>リンクを貼ったときの見え方</p><p class="sub">今はRedditやDiscordに貼ると日本語のタイトル「何切る道場」だけが出て、画像もない。英語のタイトル・説明・プレビュー画像を付ける。</p></div></div>
+      <div class="row"><span class="st ask">相談</span><div><p>名前</p><p class="sub">下の「決めてほしいこと」。</p></div></div>
+      <div class="row"><span class="st ask">相談</span><div><p>反応の測り方</p><p class="sub">今はアクセス数がまったく分からない。投稿の効果を見るには無料のアクセス計測を入れたい。</p></div></div>
+      <div class="row"><span class="st todo">確認</span><div><p>投稿先のルール</p><p class="sub">Redditは自作物の宣伝に規約がある所が多い。投稿前にサブレの規約を読む。</p></div></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h3>決めてほしいこと（2つ）</h3>
+    <p><b>1. 英語の名前</b></p>
+    <p class="sub">Google Playに同名の「何切る道場」（St.Arkid）があるが、あちらの英語名は "Mahjong Discard Trainer"。英語圏では "Nanikiru Dojo" はかぶらない。</p>
+    <div class="opt"><b class="k">A</b><p>"Nanikiru Dojo" のまま、説明に "2-step discard trainer" を添える<span class="rec">おすすめ</span><br><span class="sub">英語圏で重複なし。日本の名前ともそろう。</span></p></div>
+    <div class="opt"><b class="k">B</b><p>英語圏だけ別の名前にする<br><span class="sub">検索で探されやすい名前にできるが、日本と二本立てになる。</span></p></div>
+    <p style="margin-top:6px"><b>2. アクセス計測を入れるか</b></p>
+    <div class="opt"><b class="k">A</b><p>無料でCookieを使わない計測（GoatCounter）を入れる<span class="rec">おすすめ</span><br><span class="sub">国・参照元・人数が分かる。同意バナー不要。いつでも外せる。</span></p></div>
+    <div class="opt"><b class="k">B</b><p>入れない<br><span class="sub">投稿の効果がコメント数でしか分からない。</span></p></div>
+  </section>
+
+  <section>
+    <h2>投稿の下書き</h2>
+    <p class="sub">投稿はNobuのアカウントから。英文はそのまま貼れます。</p>
+
+    <div class="draft">
+      <header><span>REDDIT ・ r/Mahjong</span><button class="copy" type="button" id="c1" data-t="d1">コピー</button></header>
+<pre id="d1">Title: I made a free browser trainer that shows 2-step ukeire for every discard
+
+I've been drilling nanikiru for a while and wanted a trainer that shows *why* one discard beats another when the ukeire is close. So I built Nanikiru Dojo.
+
+- Endless random 1- and 2-shanten hands
+- After you discard, a table lists every option: shanten, ukeire (tiles left) and a 2-step average, the expected ukeire after your next useful draw. That number is what separates "same ukeire, better shape" discards.
+- Hands you miss go to a review list and come back until you get them right
+- Free, runs in the browser, works on phones. No account, no ads
+- English and Japanese
+
+It judges on tile efficiency only (no yaku, hand value or reads), so think of it as the step after a basic ukeire trainer.
+
+https://nobmat10.github.io/nanikiru/#en
+
+Feedback welcome, especially hands where you think the "best" answer is wrong.</pre>
+      <p class="ja">要旨：自作の無料トレーナー。全候補の二手先まで表で見せる、間違えた手は復習に回る、登録・広告なし。判定は牌効率だけ。「この正解はおかしい」という手を教えてほしい、で締める。</p>
+    </div>
+
+    <div class="draft">
+      <header><span>DISCORD ・ 宣伝用チャンネル向け</span><button class="copy" type="button" id="c2" data-t="d2">コピー</button></header>
+<pre id="d2">Made a free nanikiru trainer: random hands, and after each discard it shows shanten, ukeire and 2-step ukeire for every option, so you can see why the "better shape" discard wins. Missed hands come back in a review list. Browser, phone-friendly, no sign-up.
+https://nobmat10.github.io/nanikiru/#en</pre>
+      <p class="ja">要旨：Redditの短縮版。</p>
+    </div>
+
+    <div class="draft">
+      <header><span>X ・ 英語</span><button class="copy" type="button" id="c3" data-t="d3">コピー</button></header>
+<pre id="d3">Same ukeire, different shape. Which discard is better?
+
+Nanikiru Dojo shows 2-step ukeire for every option so you can see the answer, not just guess it. Free, in your browser.
+https://nobmat10.github.io/nanikiru/#en
+
+#riichimahjong #mahjong</pre>
+      <p class="ja">要旨：「受け入れは同じ、形が違う。どっちを切る？」で問いかける形。画像（問題の盤面）を付けるとよい。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>投稿先</h2>
+    <ul class="where">
+      <li><b>Reddit r/Mahjong</b>：英語圏の初心者が集まる所。最初の1本はここ。</li>
+      <li><b>雀魂の公式Discord（約5.5万人）</b>：ファン作品・宣伝のチャンネルがあれば。</li>
+      <li><b>地域クラブのDiscord</b>（Atlanta Riichi Club 約1,000人 など）：小さいが濃い。</li>
+      <li><b>NPMahjong のDiscord は避ける</b>：同じ種類のトレーナーを出しているプロの場で、宣伝は失礼にあたる。</li>
+    </ul>
+    <p class="sub">順番：名前と計測が決まる → リンクの見え方を直す → Redditに1本 → 反応を見てDiscord・Xへ。</p>
+  </section>
+
+  <p class="sub"><a href="https://claude.ai/artifact/Dch4WfdRg6MveCd8F4QL4H">競合マップに戻る</a> ・ <a href="https://nobmat10.github.io/nanikiru/#en">英語版を開く</a></p>
+</div>
+
+<script>
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+  const el = document.getElementById(b.dataset.t);
+  const done = () => { b.textContent = "コピーしました"; setTimeout(() => b.textContent = "コピー", 1600); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "選択しました"; };
+  try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
+}));
+</script>

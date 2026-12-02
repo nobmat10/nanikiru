@@ -1,0 +1,191 @@
+<title>何切る道場 競合マップ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Antique+B1&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* Layout: 一列の報告書。結論→比較表→勝ちどころ→戦わない所→次の一手。雀卓のフェルト緑を地の色に、中の朱を差し色に */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --fg: #1d2620;
+  --muted: #5d6b62;
+  --line: #d6ddd7;
+  --felt: #1f6b4a;
+  --felt-soft: #e3efe8;
+  --shu: #c23b2a;
+  --shu-soft: #f8e6e2;
+  --warn: #9a6a00;
+  --display: "Shippori Antique B1", "Hiragino Mincho ProN", serif;
+  --body: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121815; --surface: #1a221e; --fg: #e4ebe6; --muted: #9aa9a0; --line: #2e3a33;
+  --felt: #5fbf92; --felt-soft: #1d3329; --shu: #ef7a68; --shu-soft: #3a211d; --warn: #e2b04a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121815; --surface: #1a221e; --fg: #e4ebe6; --muted: #9aa9a0; --line: #2e3a33;
+  --felt: #5fbf92; --felt-soft: #1d3329; --shu: #ef7a68; --shu-soft: #3a211d; --warn: #e2b04a; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.75; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 36px; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.4; }
+h1 { font-size: 28px; }
+h2 { font-size: 21px; display: flex; align-items: baseline; gap: 10px; }
+h2 .tag { font-family: var(--body); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+h3 { font-size: 16px; margin: 0; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.meta { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+
+.verdict { background: var(--felt); color: #fff; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+:root[data-theme="dark"] .verdict, :root:not([data-theme="light"]) .verdict { }
+.verdict b { font-weight: 700; }
+.verdict ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .verdict { background: var(--felt-soft); color: var(--fg); } }
+:root[data-theme="dark"] .verdict { background: var(--felt-soft); color: var(--fg); }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 13px; }
+th, td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+th { font-weight: 700; color: var(--muted); font-size: 12px; }
+td:first-child, th:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+td small { display: block; color: var(--muted); font-size: 11px; }
+tr.me td { background: var(--felt-soft); font-weight: 700; }
+tr.me td:first-child { background: var(--felt-soft); }
+tr.group td { background: var(--bg); color: var(--muted); font-size: 11px; letter-spacing: .08em; text-align: left; }
+.y { color: var(--felt); font-weight: 700; }
+.p { color: var(--warn); }
+.n { color: var(--muted); }
+.legend { font-size: 12px; color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card .lead { display: flex; gap: 10px; align-items: baseline; }
+.rank { font-family: var(--display); font-size: 22px; color: var(--shu); line-height: 1; }
+.why { font-size: 13px; color: var(--muted); }
+.pill { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 99px; background: var(--shu-soft); color: var(--shu); font-weight: 700; margin-left: 6px; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.box ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.stat { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-block: 6px; font-size: 14px; }
+.stat:last-child { border-bottom: 0; }
+.stat b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+ol.next { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; }
+.ask { border: 2px solid var(--shu); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
+.foot { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.foot a { color: var(--felt); }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <p class="meta">マーケティング室 ・ 2026年12月1日調べ</p>
+    <h1>何切る道場の競合マップと勝ちどころ</h1>
+  </header>
+
+  <section class="verdict">
+    <h3>結論</h3>
+    <ul>
+      <li><b>勝負は海外（英語圏）が先。</b>無料ブラウザの英語ツールは4つとも「受け入れ枚数だけ」。二手先と復習リストを持つのは何切る道場だけ。</li>
+      <li><b>次に中国語・韓国語。</b>雀魂利用者の45%は中国なのに、中韓のWeb何切るはほぼ空白。翻訳だけで取れる。</li>
+      <li><b>国内はアプリ側が混雑。</b>問題数・AI・プロ監修では戦わず、「インストール不要で検索からすぐ解ける」「Xで1問シェア」で入口を取る。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>機能の比較 <span class="tag">主要9サービス</span></h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>サービス</th><th>ブラウザ<br>無料</th><th>問題が<br>無限</th><th>二手先</th><th>復習<br>リスト</th><th>英語</th><th>中・韓</th></tr></thead>
+        <tbody>
+          <tr class="me"><td>何切る道場</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="n">—</td></tr>
+          <tr class="group"><td colspan="7">国内</td></tr>
+          <tr><td>麻雀何切る牌効率<small>iOS/Android・4.8（332件）</small></td><td class="n">—</td><td class="n">—<small>固定8千問</small></td><td class="p">△<small>期待値</small></td><td class="y">●</td><td class="p">△<small>UIのみ</small></td><td class="p">△<small>UIのみ</small></td></tr>
+          <tr><td>麻雀計算機Ⅱ<small>iOS・4.6（1,097件）</small></td><td class="n">—</td><td class="y">●</td><td class="p">△<small>期待値練習</small></td><td class="n">?</td><td class="y">●</td><td class="n">?</td></tr>
+          <tr><td>もーたる何切る教室<small>Web・2026年公開</small></td><td class="y">●</td><td class="n">—<small>固定1万問</small></td><td class="p">△<small>AI評価値</small></td><td class="n">?</td><td class="n">—</td><td class="n">—</td></tr>
+          <tr><td>一人何切る道場（UFAS）<small>Android・2026年公開</small></td><td class="n">—</td><td class="y">●</td><td class="p">△<small>点数1つに集約</small></td><td class="n">?</td><td class="n">?</td><td class="n">?</td></tr>
+          <tr class="group"><td colspan="7">海外</td></tr>
+          <tr><td>Efficiency Trainer（Euophrys）<small>Web・定番、2023年から更新薄</small></td><td class="y">●</td><td class="y">●</td><td class="n">—<small>明記</small></td><td class="n">—</td><td class="y">●</td><td class="y">●</td></tr>
+          <tr><td>NPMahjong<small>Web・Discord 5千人、毎日更新</small></td><td class="y">●</td><td class="y">●</td><td class="n">—</td><td class="n">—</td><td class="y">●</td><td class="n">—</td></tr>
+          <tr><td>RiichiMahjong.com<small>Web・日替わり10問</small></td><td class="y">●</td><td class="p">△</td><td class="n">—</td><td class="n">—</td><td class="y">●</td><td class="n">?</td></tr>
+          <tr><td>LearnRiichi<small>Web・2026年から</small></td><td class="y">●</td><td class="n">?</td><td class="n">—</td><td class="n">—</td><td class="y">●</td><td class="n">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">● あり　△ 一部・別の形　— なし　? 確認できず。表は横にスクロールできます。</p>
+  </section>
+
+  <section>
+    <h2>勝ちどころ <span class="tag">優先順</span></h2>
+    <div class="cards">
+      <div class="card">
+        <div class="lead"><span class="rank">一</span><h3>英語圏の「定番トレーナーの次の一歩」</h3></div>
+        <p>英語圏の定番（Euophrys）は「二手先は見ない」と明記し、更新も止まりぎみ。何切る道場は全候補の表に二手先平均まで出し、間違えた問題が復習に回る。<b>「受け入れ枚数を覚えた人が、形の良さまで学べる場所」</b>と言える。</p>
+        <p class="why">根拠：英語の無料Webツール4つはどれも受け入れ枚数だけ／復習リストなし。日本製アプリは米国ストアの評価が2件で、英語圏にほぼ届いていない。</p>
+      </div>
+      <div class="card">
+        <div class="lead"><span class="rank">二</span><h3>中国語・韓国語の空白</h3><span class="pill">安く取れる</span></div>
+        <p>雀魂の利用者は日本51%・中国45%。なのに中国語のWeb何切るは見つからず、韓国も専用ツールなし。UIに簡体字・韓国語を足すだけで、ほぼ競合のいない場所に出られる。</p>
+        <p class="why">根拠：中国は対局中の補助ツールや小さなアプリ、bilibiliの翻訳記事が中心。韓国はDiscord（1,311人）と掲示板。WeChatミニプログラムは未確認。</p>
+      </div>
+      <div class="card">
+        <div class="lead"><span class="rank">三</span><h3>国内は「入口」を取る</h3></div>
+        <p>国内でランダム出題＋全候補比較をするのはアプリばかりで、Webは固定問題か計算機だけ。「何切る 無料」で検索した人が、インストールせずにその場で解ける唯一の場所になる。毎日1問をXで流す仕組みもまだ誰もやっていない。</p>
+        <p class="why">根拠：国内Webは もーたる（固定1万問）、ツモロン（計算機）、天鳳牌理（計算機）。XやLINEでの毎日配信は見つからず（Xは未確認寄り）。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="box">
+      <h3>戦わない所</h3>
+      <ul>
+        <li>問題数（牌効率アプリは8千問、もーたるは1万問）</li>
+        <li>AI評価・牌譜解析（Mortal、NAGA、雀魂MAKA）</li>
+        <li>プロ監修・押し引き・打点（ウザク式、3D何切る）</li>
+        <li>日替わり・連続記録だけで差をつける（海外2サイトが実施済み）</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h3>弱点・リスク</h3>
+      <ul>
+        <li><b>名前かぶり。</b>Google Playに「何切る道場」（St.Arkid）と「一人何切る道場」（UFAS）がある</li>
+        <li>役・打点・河を見ないので、上級者には物足りない</li>
+        <li>結果をシェアする機能がまだない（口コミの種がない）</li>
+        <li>2026年だけで新規参入4件以上。基本のドリルはすぐ真似される</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="box">
+    <h3>海外市場の目安</h3>
+    <div class="stat"><span>雀魂の地域比率（日本／中国／英語圏）</span><b>51% / 45% / 3%強</b></div>
+    <div class="stat"><span>英語版のAndroidインストール（雀魂／Riichi City）</span><b>約88万 / 約85万</b></div>
+    <div class="stat"><span>世界リーチ選手権の参加者（2014→2025）</span><b>120人 → 256人</b></div>
+    <div class="stat"><span>英語圏の集まる場所</span><b>Reddit・Discord・YouTube</b></div>
+    <p class="why">インストール数は第三者推計。Redditの購読者数は取得できず。</p>
+  </section>
+
+  <section>
+    <h2>次の一手の案</h2>
+    <ol class="next">
+      <li><b>英語圏ローンチの準備</b>：英語の紹介文を「2-step ukeire＋review list」で立て、NPMahjongのDiscordやr/Mahjongで紹介する投稿案をつくる。</li>
+      <li><b>簡体字・韓国語のUIを追加</b>：表示文言の翻訳だけで済む。中国語圏の告知先（bilibili等）は追加調査。</li>
+      <li><b>1問シェア機能</b>：問題をURLで共有でき、Xに「何切る？」として流せるようにする。国内の入口づくりと、海外の口コミの両方に効く。</li>
+    </ol>
+    <div class="ask">
+      <h3>決めてほしいこと</h3>
+      <p>まずどこから手をつけるか。おすすめは<b>英語圏ローンチを先に</b>（空きがいちばんはっきりしていて、もう英語UIがあるので準備が少ない）。中韓UIはその次、シェア機能はどちらにも効くので並行で作れます。</p>
+      <p class="why">名前かぶり（何切る道場）を変えるかどうかは、海外向けの名前「Nanikiru Dojo」を出す前に一度相談させてください。</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>調べ方：国内・海外を2人で分担し、ストア・公式サイト・GitHub・Discordの表示値で確認。DL数は第三者推計（AppGoblin、mwm.ai）。</p>
+    <p>主な出典：<a href="https://euophrys.itch.io/mahjong-efficiency-trainer">Euophrys</a>・<a href="https://npmahjong.com/">NPMahjong</a>・<a href="https://riichimahjong.com/trainer">RiichiMahjong.com</a>・<a href="https://learnriichi.com/efficiency-trainer/">LearnRiichi</a>・<a href="https://apps.apple.com/jp/app/id6748280970">麻雀何切る牌効率</a>・<a href="https://apps.apple.com/jp/app/id1329138513">麻雀計算機Ⅱ</a>・<a href="https://mortal-jan.shika.workers.dev/">もーたる何切る教室</a>・<a href="https://cogconnected.com/2025/04/mahjong-soul-how-an-anime-mahjong-game-climbed-into-steams-top-charts/">雀魂の地域比率</a></p>
+    <p><a href="https://nobmat10.github.io/nanikiru/">何切る道場を開く</a></p>
+  </footer>
+</div>
