@@ -7,6 +7,9 @@ src = open("src/app.html", encoding="utf-8").read()
 cut = src.index('<svg width="0"')
 head_part, body_part = src[:cut], src[cut:]
 url = "https://nobmat10.github.io/nanikiru/"
+# アクセス計測（GoatCounter）。NobuがGoatCounterで作ったコード名を入れると公開版だけに計測タグが入る
+GC = ""
+gc_tag = f'<script data-goatcounter="https://{GC}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if GC else ""
 desc = "麻雀の判断力を鍛える何切るトレーニング。レーティング、デイリー10問、打牌ごとの受け入れ・二手先の比較。"
 icon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 84'%3E"
         "%3Crect x='.5' y='6' width='59' height='77.5' rx='7' fill='%238e9ba6'/%3E"
@@ -36,6 +39,7 @@ img {{ max-width: 100%; }}
 </head>
 <body>
 {body_part.strip()}
+{gc_tag}
 </body>
 </html>
 """
