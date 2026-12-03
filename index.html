@@ -94,17 +94,17 @@ html[lang="en"] .lab.dup { display: none; }
 .kpi .num, .rating .num { transform-origin: left center; display: inline-block; }
 
 /* モード */
-.main { grid-area: main; display: grid; gap: 18px; min-width: 0; align-content: start; }
+.main { grid-area: main; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; align-content: start; }
 .modes { display: flex; gap: 4px; background: var(--panel); padding: 4px; border-radius: 16px; }
-.modes button { flex: 1; border-radius: 12px; padding: 7px 4px 6px; display: grid; justify-items: center; color: var(--sub); transition: background .2s, color .2s; }
-.modes .jp { font-weight: 700; font-size: 14px; line-height: 1.3; display: inline-flex; align-items: center; gap: 6px; }
-.modes .lab { font-size: 9px; color: inherit; opacity: .75; }
+.modes button { flex: 1; min-width: 0; border-radius: 12px; padding: 7px 4px 6px; display: grid; justify-items: center; color: var(--sub); transition: background .2s, color .2s; }
+.modes .jp { font-weight: 700; font-size: 13px; white-space: nowrap; gap: 4px !important; line-height: 1.3; display: inline-flex; align-items: center; gap: 6px; }
+.modes .lab { font-size: 8px; letter-spacing: .1em; color: inherit; opacity: .75; }
 .modes button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
 .count { font-family: var(--f-num); font-size: 10px; font-weight: 700; min-width: 18px; line-height: 18px; padding: 0 5px; border-radius: 9px; background: var(--panel-hi); color: var(--fg); text-align: center; }
 .modes button[aria-pressed="true"] .count { background: var(--bg); color: var(--fg); }
 
 /* 問題 */
-.stage { position: relative; display: grid; gap: 10px; padding-top: 6px; }
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 6px; }
 .stage::before {
   content: ""; position: absolute; inset: 40px -16px -10px; z-index: -1; pointer-events: none;
   background: radial-gradient(55% 60% at 50% 62%, rgba(82, 216, 245, .07), transparent 70%);
@@ -112,50 +112,93 @@ html[lang="en"] .lab.dup { display: none; }
 .q-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
 .q-title { display: grid; min-width: 0; }
 .q-title h2 { margin: 0; font-size: 26px; font-weight: 900; line-height: 1.2; letter-spacing: .02em; }
-.dora { display: grid; justify-items: center; gap: 3px; flex-shrink: 0; }
-.dora .tsvg { width: 28px; display: block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); }
-.q-meta { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { font-size: 12px; color: var(--sub); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
-.chip b { color: var(--fg); font-family: var(--f-num); font-weight: 700; font-size: 11px; }
-.dots { display: flex; gap: 5px; align-items: center; }
-.dot { flex: 1; max-width: 28px; height: 5px; border-radius: 3px; background: var(--panel-hi); }
-.dot.ok { background: var(--lime); }
-.dot.ng { background: var(--miss); }
-.dot.cur { background: var(--cyan); }
-.dots .lab { margin-left: 6px; white-space: nowrap; }
+.clock { font-size: 26px; line-height: 1; color: var(--lime); flex-shrink: 0; }
 
-.hand { --tw: 40px; position: relative; display: grid; gap: 16px; justify-items: center; padding-block: 26px 26px; min-height: 140px; align-content: center; }
-.hand.answered { gap: 30px; }
-.hand::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 8px; height: 1px; background: linear-gradient(90deg, transparent, rgba(200, 255, 100, .32), transparent); }
-.hrow { display: flex; align-items: flex-end; gap: 3px; }
+/* 進み具合（デイリー・タイムアタック） */
+.progress { display: grid; gap: 9px; }
+.pr-head { display: flex; justify-content: space-between; align-items: baseline; }
+.lab.acc { color: var(--lime); font-weight: 700; letter-spacing: .2em; }
+.pr-n { font-size: 15px; }
+.pr-n small { font-size: 12px; color: var(--sub); font-weight: 500; }
+.segs { display: flex; gap: 6px; }
+.seg-i { flex: 1; height: 4px; border-radius: 2px; background: var(--panel-hi); }
+.seg-i.ok { background: var(--lime); }
+.seg-i.ng { background: var(--miss); }
+.seg-i.cur { background: var(--cyan); }
+
+/* 問題の情報（4つの枠） */
+.infos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.info { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 58px; padding: 7px 4px; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+.i-lab { font-size: 11px; color: var(--sub); line-height: 1.3; }
+.info { min-width: 0; }
+.info b { font-size: 14px; line-height: 1.3; max-width: 100%; overflow-wrap: anywhere; }
+.info .num { font-size: 14px; }
+.i-tile .tsvg { width: 19px; display: block; }
+
+/* 手牌（必ず1列） */
+.hand-panel { position: relative; border: 1px solid var(--line); border-radius: 20px; background: rgba(22, 35, 45, .5); padding: 12px 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.hand-panel.bare { border: 0; background: none; padding: 0; }
+.hp-head { display: flex; justify-content: space-between; padding-inline: 4px; }
+.hand { --tw: 22px; --gap: 2px; position: relative; display: flex; justify-content: center; align-items: flex-end; gap: var(--gap); padding-block: 26px 22px; min-height: 96px; }
+.hand.answered { padding-bottom: 28px; }
+.hand.flat { padding-block: 10px 12px; min-height: 0; }
 .tile {
-  width: var(--tw); flex-shrink: 0; position: relative;
+  width: var(--tw); flex-shrink: 0; position: relative; display: block;
   transition: transform .24s cubic-bezier(.3, .7, .3, 1.5), opacity .25s;
-  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, .55));
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .5));
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
 .tile .tsvg { display: block; width: 100%; border-radius: calc(var(--tw) * .14); }
 .tsvg text { font-family: var(--f-tile); font-weight: 800; }
-.tile.drawn { margin-left: calc(var(--tw) * .42); }
-@media (hover: hover) { .tile:hover:not(:disabled):not(.sel) { transform: translateY(-6%); } }
+.drawn-wrap { position: relative; margin-left: calc(var(--tw) * .55); display: block; }
+.tsumo { position: absolute; left: 50%; bottom: calc(100% + 30%); transform: translateX(-50%); font-size: 10px; color: var(--sub); white-space: nowrap; line-height: 1; }
+.drawn-wrap .tsumo { bottom: calc(var(--tw) * 1.46 + 8px); }
+@media (hover: hover) { button.tile:hover:not(:disabled):not(.sel) { transform: translateY(-6%); } }
 .tile:active:not(:disabled) { transition-duration: .08s; }
-.tile.sel, .tile.mine { transform: translateY(-22%); }
+.tile.sel, .tile.mine { transform: translateY(-24%); }
 .tile.best { transform: translateY(-10%); }
-.tile.sel .tsvg, .tile.mine .tsvg, .tile.best .tsvg { outline: 3px solid var(--lime); outline-offset: 2px; }
-.tile.mine.ng .tsvg { outline-color: var(--miss); }
+.tile.sel .tsvg, .tile.mine .tsvg, .tile.best .tsvg, .tile.hit .tsvg { outline: 2px solid var(--lime); outline-offset: 1.5px; }
+.tile.mine.ng .tsvg, .tile.wrong .tsvg { outline-color: var(--miss); }
+.tile.missed .tsvg { outline: 2px dashed var(--cyan); outline-offset: 1.5px; }
 .tile.dim { opacity: .34; }
 .tile:disabled { cursor: default; }
-.tile .tg { position: absolute; left: 50%; top: calc(100% + 7px); transform: translateX(-50%); font-family: var(--f-num); font-size: 8.5px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; color: var(--lime); }
-.tile.mine.ng .tg { color: var(--miss); }
-.hand.deal .tile { animation: deal .44s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 22ms); }
-@keyframes deal { from { opacity: 0; transform: translateY(22px) scale(.95); } }
+.tile .tg { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); font-family: var(--f-num); font-size: 8px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; color: var(--lime); }
+.tile.mine.ng .tg, .tile.wrong .tg { color: var(--miss); }
+.tile.missed .tg { color: var(--cyan); }
+.hint { margin: 0; text-align: center; font-size: 12px; color: var(--sub); }
+.hand.deal .tile { animation: deal .44s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 20ms); }
+@keyframes deal { from { opacity: 0; transform: translateY(18px) scale(.95); } }
 .fresh .tile.mine.ok .tsvg { animation: ring .8s ease-out .1s; }
-@keyframes ring { 40% { outline-offset: 9px; outline-color: rgba(200, 255, 100, .15); } }
+@keyframes ring { 40% { outline-offset: 7px; outline-color: rgba(200, 255, 100, .15); } }
+
+/* 多面待ちの選択 */
+.picker { display: grid; gap: 10px; justify-items: center; }
+.pk-row { --tw: 34px; --gap: 5px; width: 100%; display: flex; justify-content: center; gap: var(--gap); padding-block: 14px 22px; }
+.tile.pk.sel { transform: translateY(-16%); }
+
 .msg { text-align: center; color: var(--sub); max-width: 34ch; margin: 0 auto; }
 
 /* 完了画面（デイリー） */
 .done { display: grid; justify-items: center; gap: 6px; text-align: center; padding-block: 18px 8px; }
 .done .num { font-size: 64px; line-height: 1; color: var(--lime); }
+.done-h { margin: 0; font-size: 22px; }
+.done .small, .small { font-size: 12px; color: var(--sub); max-width: 40ch; }
+.ta-intro p { max-width: 36ch; }
+.ta-score { display: flex; gap: 30px; justify-content: center; margin: 6px 0 4px; }
+.ta-score > div { display: grid; justify-items: center; }
+.ta-score .num { font-size: 44px; color: var(--fg); }
+.ta-score .num.ok-c { color: var(--lime); }
+.ta-score .num small { font-size: 18px; }
+.done .segs { width: min(100%, 300px); margin-block: 6px; }
+.board { width: min(100%, 380px); margin-top: 14px; display: grid; gap: 6px; text-align: left; }
+.board table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.board th { font-size: 11px; color: var(--sub); font-weight: 500; text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.board td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
+.done .board td.num { font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--fg); }
+.done .board tr.me td.num { color: var(--lime); }
+.done .board td.num small { font-size: 10px; }
+.board td small { color: var(--sub); font-size: 10px; }
+.board tr.me td { color: var(--lime); }
 .done .num small { font-size: 24px; color: var(--sub); }
 .done p { margin: 4px 0 0; color: var(--sub); }
 .done-streak { font-weight: 700; }
@@ -229,6 +272,14 @@ html[lang="en"] .lab.dup { display: none; }
 .e { display: grid; justify-items: center; gap: 2px; font-family: var(--f-num); font-size: 10px; color: var(--sub); font-variant-numeric: tabular-nums; }
 .e .tsvg { width: 22px; display: block; }
 
+.tag.miss { color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+.w-list { gap: 6px; }
+.w-row { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(22, 35, 45, .6); }
+.w-main { display: grid; gap: 8px; min-width: 0; }
+.w-groups { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.grp { display: inline-flex; gap: 1px; }
+.gt .tsvg { width: 17px; display: block; border-radius: 2px; }
+.gt.win .tsvg { outline: 2px solid var(--lime); outline-offset: 1px; }
 .about { font-size: 13px; color: var(--sub); }
 .about summary { cursor: pointer; font-weight: 700; width: fit-content; }
 .about p { margin: 8px 0 0; max-width: 68ch; }
@@ -273,10 +324,13 @@ html[lang="en"] .lab.dup { display: none; }
   .side-block { padding-top: 22px; border-top: 1px solid var(--line); }
   .side-block .num { font-size: 22px; }
   .main { gap: 22px; }
-  .modes { max-width: 460px; }
+  .modes { max-width: 620px; }
   .stage { gap: 14px; padding-top: 10px; }
   .q-title h2 { font-size: 34px; }
-  .hand { padding-block: 40px 40px; min-height: 200px; }
+  .hand { padding-block: 40px 30px; min-height: 150px; }
+  .hand-panel { padding: 16px 20px; }
+  .infos { max-width: 640px; }
+  .clock { font-size: 34px; }
   .cta-row { position: static; padding: 0; background: none; justify-content: flex-start; }
   .cta { max-width: 320px; }
   .kpi .lab { font-size: 10px; letter-spacing: .14em; }
@@ -325,23 +379,31 @@ html[lang="en"] .lab.dup { display: none; }
     </div>
     <div class="spark"><span class="lab">RATING TREND</span><div id="spark"></div></div>
     <div class="side-block"><span class="lab">DAILY</span><div id="sideDaily"></div></div>
+    <div class="side-block"><span class="lab">TIME ATTACK BEST</span><div id="sideTa"></div></div>
   </aside>
 
   <main class="main">
     <nav class="modes" id="modes">
       <button type="button" data-v="new"><span class="jp" data-i="mNew"></span><span class="lab dup">PRACTICE</span></button>
       <button type="button" data-v="daily"><span class="jp" data-i="mDaily"></span><span class="lab dup">DAILY</span></button>
+      <button type="button" data-v="ta"><span class="jp" data-i="mTa"></span><span class="lab dup">TIME</span></button>
+      <button type="button" data-v="waits"><span class="jp" data-i="mWaits"></span><span class="lab dup">WAITS</span></button>
       <button type="button" data-v="review"><span class="jp"><span data-i="mRev"></span><span class="count" id="revCount">0</span></span><span class="lab dup">REVIEW</span></button>
     </nav>
 
     <section class="stage" id="stage">
-      <div class="dots" id="dots" hidden></div>
+      <div class="progress" id="progress" hidden></div>
       <div class="q-head" id="qHead">
-        <div class="q-title"><span class="lab dup">WHAT TO DISCARD</span><h2 data-i="prompt"></h2></div>
-        <div class="dora"><span id="dora"></span><span class="lab">DORA</span></div>
+        <div class="q-title"><span class="lab dup" id="qLab">WHAT TO DISCARD</span><h2 id="qText"></h2></div>
+        <span class="clock num" id="clock" hidden>0:00.0</span>
       </div>
-      <div class="q-meta" id="meta"></div>
-      <div class="hand" id="hand"></div>
+      <div class="infos" id="meta"></div>
+      <div class="hand-panel" id="handPanel">
+        <div class="hp-head" id="handHead"><span class="lab">YOUR HAND</span></div>
+        <div class="hand" id="hand"></div>
+        <p class="hint" id="hint" hidden></p>
+      </div>
+      <div class="picker" id="picker" hidden></div>
       <div class="cta-row" id="ctaRow"><button type="button" class="cta" id="cta"></button></div>
     </section>
 
@@ -362,7 +424,7 @@ html[lang="en"] .lab.dup { display: none; }
       <div class="seg" id="judgeSeg"><button type="button" data-v="uk" data-i="uk"></button><button type="button" data-v="two" data-i="two"></button></div>
     </div>
     <div class="set-row"><span class="lab">RECORD</span><button type="button" class="reset" id="resetBtn"></button></div>
-    <details class="about"><summary data-i="aboutSum"></summary><p data-i="aboutText"></p></details>
+    <details class="about"><summary data-i="aboutSum"></summary><p data-i="aboutText"></p><p data-i="aboutWaits"></p></details>
   </div>
 </div>
 
@@ -673,6 +735,105 @@ html[lang="en"] .lab.dup { display: none; }
     },
   };
 
+  // ---------- 多面待ち ----------
+  // 1種類の数牌だけで13枚の聴牌形を作り、待ちが3種以上あるものを出す
+  function waitsOf(c) {
+    const w = [];
+    for (let x = 0; x < 34; x++) {
+      if (c[x] >= 4) continue; // 自分で4枚使っている牌は待ちにならない
+      c[x]++;
+      if (shanten(c) === -1) w.push(x);
+      c[x]--;
+    }
+    return w;
+  }
+  function genWaits() {
+    for (let tries = 0; tries < 6000; tries++) {
+      const base = rnd(3) * 9, a = Array(9).fill(0);
+      let bad = false;
+      const add = (i, k = 1) => { a[i] += k; if (a[i] > 4) bad = true; };
+      add(rnd(9), 2);
+      for (let k = 0; k < 4; k++) {
+        if (RNG() < .72) { const s = rnd(7); add(s); add(s + 1); add(s + 2); }
+        else add(rnd(9), 3);
+      }
+      if (bad) continue;
+      const tiles = [];
+      a.forEach((v, i) => { for (let k = 0; k < v; k++) tiles.push(i); });
+      a[tiles[rnd(14)]]--;
+      const c = Array(34).fill(0);
+      a.forEach((v, i) => { c[base + i] = v; });
+      if (shanten(c) !== 0) continue;
+      const waits = waitsOf(c);
+      if (waits.length < 3) continue;
+      if (waits.length === 3 && RNG() < .35) continue;
+      return { kind: "waits", c, base, waits };
+    }
+    return null;
+  }
+  // 和了形の分け方（雀頭＋面子。だめなら七対子）を1つ探す
+  function rec(a, g) {
+    let i = 0;
+    while (i < 9 && !a[i]) i++;
+    if (i === 9) return true;
+    if (a[i] >= 3) { a[i] -= 3; g.push([i, i, i]); const r = rec(a, g); a[i] += 3; if (r) return true; g.pop(); }
+    if (i < 7 && a[i + 1] && a[i + 2]) {
+      a[i]--; a[i + 1]--; a[i + 2]--; g.push([i, i + 1, i + 2]);
+      const r = rec(a, g); a[i]++; a[i + 1]++; a[i + 2]++;
+      if (r) return true; g.pop();
+    }
+    return false;
+  }
+  function decompose(a) {
+    for (let h = 0; h < 9; h++) {
+      if (a[h] < 2) continue;
+      a[h] -= 2;
+      const g = [], r = rec(a, g);
+      a[h] += 2;
+      if (r) return [[h, h], ...g];
+    }
+    if (a.every(v => v === 0 || v === 2) && a.filter(v => v === 2).length === 7) return a.flatMap((v, i) => v ? [[i, i]] : []);
+    return null;
+  }
+
+  // ---------- 言語（追加分） ----------
+  Object.assign(I18N.ja, {
+    mTa: "タイム", mWaits: "多面待ち", ukS: "受け入れ", twoS: "二手先",
+    iAfter: "打牌後", iDiff: "難易度", iDora: "ドラ表示", iJudge: "判定", iLeft: "復習残り", iShape: "形", iCount: "枚数", iSuit: "色", iFind: "答え方",
+    chin: "清一色", n13: "13枚", suitN: ["萬子", "筒子", "索子"], findAll: "全部選ぶ", qOf: "{0}問",
+    hint: "切りたい牌をタップ。もう一度タップか下のボタンで決定", hintTa: "タップで選び、もう一度タップで決定",
+    tsumo: "ツモ", yourHand: "YOUR HAND",
+    promptWaits: "待ちはどれ？", pickLab: "待ちだと思う牌をすべて選ぶ",
+    ctaCheck: "答え合わせ（{0}種）", ctaPickWaits: "待ちを選ぶ",
+    waitsAre: "待ちは {0}（{1}種）。", waitsYouMiss: "見落とし：{0}。", waitsYouWrong: "待ちでない牌：{0}。",
+    waitWin: "{0}で和了", waitLeft: "残り{0}枚", waitsNote: "自分で4枚使っている牌は待ちに数えません。分け方は一例です。",
+    legend: "ライム枠＝最善、赤枠＝あなたの打牌",
+    taTitle: "タイムアタック", taDesc: "10問を解く時間と正解数で競います。順位は正解数が多い順、同じならタイムが速い順です。",
+    taRule: "判定は受け入れ枚数。レーティングは変わりません。間違えた問題は復習に入ります。",
+    taStart: "スタート", taAgain: "もう一度挑戦", taOk: "正解", taNg: "不正解",
+    taDone: "記録", taRank: "自己記録 {0}位", taBest: "自己ベスト更新", taBoard: "自己ランキング", taNone: "まだ記録がありません。",
+    taRevAdd: "間違えた{0}問を復習に入れました。", taCol: ["順位", "正解", "タイム", "日付"],
+    aboutWaits: "多面待ちは、萬子・筒子・索子のどれか1種類だけで作った13枚の聴牌形です。待ちの牌をすべて選び、過不足なく選べたら正解です。",
+  });
+  Object.assign(I18N.en, {
+    mTa: "Time", mWaits: "Waits", ukS: "Ukeire", twoS: "2-step",
+    iAfter: "Target", iDiff: "Difficulty", iDora: "Dora ind.", iJudge: "Judge", iLeft: "To review", iShape: "Shape", iCount: "Tiles", iSuit: "Suit", iFind: "Answer",
+    chin: "One suit", n13: "13", suitN: ["Man", "Pin", "Sou"], findAll: "Pick all", qOf: "{0}",
+    hint: "Tap a tile, then tap again or use the button to discard", hintTa: "Tap to pick, tap again to discard",
+    tsumo: "Drawn", yourHand: "YOUR HAND",
+    promptWaits: "What are the waits?", pickLab: "Pick every tile you think wins",
+    ctaCheck: "Check ({0} kinds)", ctaPickWaits: "Pick the waits",
+    waitsAre: "Waits: {0} ({1} kinds). ", waitsYouMiss: "Missed: {0}. ", waitsYouWrong: "Not a wait: {0}. ",
+    waitWin: "Win on {0}", waitLeft: "{0} left", waitsNote: "A tile you already hold four of doesn't count as a wait. Each split shown is one example.",
+    legend: "Lime = best, red = your discard",
+    taTitle: "Time attack", taDesc: "Solve 10 hands. Ranked by correct answers first, then by total time.",
+    taRule: "Judged by ukeire. Your rating doesn't change. Missed hands go to Review.",
+    taStart: "Start", taAgain: "Try again", taOk: "Correct", taNg: "Miss",
+    taDone: "Result", taRank: "#{0} in your records", taBest: "New personal best", taBoard: "Your ranking", taNone: "No records yet.",
+    taRevAdd: "{0} missed hands added to Review.", taCol: ["#", "Correct", "Time", "Date"],
+    aboutWaits: "Waits hands are 13-tile tenpai shapes built from a single suit. Pick every winning tile; you're correct only if you pick exactly the right set.",
+  });
+
   // ---------- 状態 ----------
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -682,19 +843,27 @@ html[lang="en"] .lab.dup { display: none; }
   const st = store.get("nanikiru-stats", { total: 0, ok: 0, streak: 0 });
   st.best = Math.max(st.best || 0, st.streak);
   const prefs = store.get("nanikiru-prefs", { mode: "mix", judge: "uk" });
-  if (!["new", "daily", "review"].includes(prefs.play)) prefs.play = "new";
-  const hashLang = (location.hash || "").slice(1);
-  if (hashLang === "en" || hashLang === "ja") prefs.lang = hashLang;
+  const PLAYS = ["new", "daily", "ta", "waits", "review"];
+  const hashArg = (location.hash || "").slice(1);
+  if (PLAYS.includes(hashArg)) prefs.play = hashArg;
+  if (!PLAYS.includes(prefs.play)) prefs.play = "new";
+  if (hashArg === "en" || hashArg === "ja") prefs.lang = hashArg;
   if (!prefs.lang) prefs.lang = /^ja\b/i.test(navigator.language || "") ? "ja" : "en";
   const reviews = store.get("nanikiru-review", []);
   const rt = store.get("hailab-rating", null) || { r: 1200, n: 0, hist: [] };
   const daily = store.get("hailab-daily", { date: "", i: 0, res: [], streak: 0, last: "" });
+  const wst = store.get("hailab-waits", { total: 0, ok: 0, streak: 0, best: 0 });
+  const taBoard = store.get("hailab-ta", []);
+  const TA_N = 10;
 
   let prob = null, answered = null, answeredIdx = -1, sel = -1, reviewNote = null, lastDelta = null, prevRating = rt.r;
+  let picked = new Set();
   let freshTimer = null, dealTimer = null;
+  // タイムアタックの進行：ready → run → done
+  let ta = { phase: "ready" }, taRaf = null, taFlash = null;
 
   const $ = id => document.getElementById(id);
-  const t = (k, ...a) => String(I18N[prefs.lang][k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i]);
+  const t = (k, ...a) => { const v = I18N[prefs.lang][k] ?? k; return Array.isArray(v) ? v : String(v).replace(/\{(\d)\}/g, (_, i) => a[i]); };
   const name = x => (prefs.lang === "ja" ? NAMES : NAMES_EN)[x];
   const shLabel = s => s <= 0 ? t("tenpai") : t("shanten", s);
   const reduceMotion = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
@@ -702,6 +871,8 @@ html[lang="en"] .lab.dup { display: none; }
   const dayStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const today = () => dayStr(new Date());
   const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); };
+  const fmtTime = ms => { const s = ms / 1000, m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`; };
+  const isWaits = () => prob && prob.kind === "waits";
 
   function syncDaily() {
     if (daily.date !== today()) { daily.date = today(); daily.i = 0; daily.res = []; store.set("hailab-daily", daily); }
@@ -764,7 +935,9 @@ html[lang="en"] .lab.dup { display: none; }
     renderSpark();
     syncDaily();
     const done = daily.i >= 10;
-    $("sideDaily").innerHTML = `<p>${done ? t("sideDailyDone") : t("sideDailyTodo", daily.i)}</p>${dotsHTML()}${daily.streak && daily.last && (daily.last === today() || daily.last === yesterday()) ? `<p>${t("sideDailyStreak", daily.streak)}</p>` : ""}`;
+    $("sideDaily").innerHTML = `<p>${done ? t("sideDailyDone") : t("sideDailyTodo", daily.i)}</p>${segsHTML(daily.res, daily.i)}${daily.streak && daily.last && (daily.last === today() || daily.last === yesterday()) ? `<p>${t("sideDailyStreak", daily.streak)}</p>` : ""}`;
+    const tb = taBoard[0];
+    $("sideTa").innerHTML = tb ? `<b class="num">${tb.ok}<small>/10</small> ${fmtTime(tb.ms)}</b>` : `<p>${t("taNone")}</p>`;
   }
   // レーティングの推移（実際の記録だけを描く）
   function renderSpark() {
@@ -781,61 +954,61 @@ html[lang="en"] .lab.dup { display: none; }
       <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.5" fill="#C8FF64"/></svg>
       <p>${lo} – ${hi}</p>`;
   }
-  function dotsHTML() {
+  // 10問の進み具合（正解はライム、不正解は赤、今の問題はシアン）
+  function segsHTML(res, cur) {
     let s = "";
     for (let i = 0; i < 10; i++) {
-      const r = daily.res[i];
-      s += `<span class="dot${r === true ? " ok" : r === false ? " ng" : i === daily.i ? " cur" : ""}"></span>`;
+      const r = res[i];
+      s += `<span class="seg-i${r === true ? " ok" : r === false ? " ng" : i === cur ? " cur" : ""}"></span>`;
     }
-    return `<div class="dots">${s}</div>`;
+    return `<div class="segs">${s}</div>`;
   }
 
   function handTiles() {
-    const c = prob.c.slice(); c[prob.drawn]--;
+    const c = prob.c.slice();
+    if (!isWaits()) c[prob.drawn]--;
     const tiles = [];
     c.forEach((v, i) => { for (let k = 0; k < v; k++) tiles.push(i); });
-    tiles.push(prob.drawn);
+    if (!isWaits()) tiles.push(prob.drawn);
     return tiles;
   }
   const narrow = () => { try { return matchMedia("(max-width: 640px)").matches; } catch (e) { return false; } };
-  const suitOf = x => x < 27 ? Math.floor(x / 9) : 3;
-  // スマホでは牌を大きく見せるため2段に分ける。できるだけ色の切れ目で分ける
-  function splitRows(tiles) {
-    const all = tiles.map((_, i) => i);
-    if (!narrow()) return [all];
-    let k = 7, bestD = 99;
-    for (let i = 5; i <= 8; i++) {
-      if (suitOf(tiles[i - 1]) !== suitOf(tiles[i]) && Math.abs(i - 6.8) < bestD) { bestD = Math.abs(i - 6.8); k = i; }
-    }
-    return [all.slice(0, k), all.slice(k)];
-  }
-  function sizeHand(rows) {
+  // 手牌は必ず1列。ツモ牌の前に少し間を空ける
+  function sizeHand(n, gapUnits) {
     const h = $("hand");
-    const W = h.clientWidth || 340;
-    const maxLen = Math.max(...rows.map(r => r.length));
-    const cap = narrow() ? 58 : 66;
-    const tw = Math.min(cap, (W - (maxLen - 1) * 3) / (maxLen + .5));
-    h.style.setProperty("--tw", tw.toFixed(1) + "px");
+    const W = h.clientWidth || 320;
+    const gap = narrow() ? 2 : 4;
+    const cap = narrow() ? 46 : 60;
+    const tw = Math.min(cap, (W - (n - 1) * gap - 2) / (n + gapUnits));
+    h.style.setProperty("--tw", tw.toFixed(2) + "px");
+    h.style.setProperty("--gap", gap + "px");
   }
 
+  function metric(r) { return prefs.judge === "two" && !prob.ta ? r.two : r.uk; }
   function bestSet() {
     const { res, minS } = prob.ev;
     const cand = res.filter(r => r.s === minS);
     const top = Math.max(...cand.map(metric));
     return cand.filter(r => metric(r) === top);
   }
-  function metric(r) { return prefs.judge === "two" ? r.two : r.uk; }
 
   function renderHand() {
+    const h = $("hand");
     const tiles = handTiles();
-    const rows = splitRows(tiles);
+    if (isWaits()) {
+      h.classList.remove("answered");
+      h.classList.add("flat");
+      h.innerHTML = tiles.map((x, i) => `<span class="tile" style="--i:${i}">${tileSVG(x)}</span>`).join("");
+      sizeHand(13, 0);
+      return;
+    }
+    h.classList.remove("flat");
     const best = answered ? new Set(bestSet().map(r => r.d)) : null;
     const ok = answered && best.has(answered.d);
-    const h = $("hand");
     h.classList.toggle("answered", !!answered);
-    h.innerHTML = rows.map(row => `<div class="hrow">${row.map(idx => {
+    const tileBtn = idx => {
       const x = tiles[idx];
-      let cls = "tile" + (idx === 13 ? " drawn" : ""), tag = "";
+      let cls = "tile", tag = "";
       if (!answered && idx === sel) cls += " sel";
       if (answered) {
         if (idx === answeredIdx) { cls += " mine " + (ok ? "ok" : "ng"); tag = ok ? "BEST" : "YOU"; }
@@ -843,19 +1016,61 @@ html[lang="en"] .lab.dup { display: none; }
         else cls += " dim";
       }
       return `<button type="button" class="${cls}" style="--i:${idx}" data-idx="${idx}" aria-pressed="${idx === sel}" aria-label="${t(idx === 13 ? "ariaDrawn" : "aria", name(x))}" ${answered ? "disabled" : ""}>${tileSVG(x)}${tag ? `<span class="tg">${tag}</span>` : ""}</button>`;
-    }).join("")}</div>`).join("");
-    sizeHand(rows);
+    };
+    let html = "";
+    for (let i = 0; i < 13; i++) html += tileBtn(i);
+    html += `<span class="drawn-wrap"><span class="tsumo">${t("tsumo")}</span>${tileBtn(13)}</span>`;
+    h.innerHTML = html;
+    sizeHand(14, .55);
+  }
+
+  // 多面待ち：その色の1〜9から待ちを選ぶ
+  function renderPicker() {
+    const p = $("picker");
+    if (!isWaits()) { p.hidden = true; p.innerHTML = ""; return; }
+    p.hidden = false;
+    const W = new Set(prob.waits);
+    let html = "";
+    for (let i = 0; i < 9; i++) {
+      const x = prob.base + i, on = picked.has(x);
+      let cls = "tile pk";
+      if (!answered) { if (on) cls += " sel"; }
+      else cls += W.has(x) ? (on ? " hit" : " missed") : (on ? " wrong" : " dim");
+      const lab = answered && W.has(x) ? `<span class="tg">${on ? "OK" : "MISS"}</span>` : answered && on ? `<span class="tg">NO</span>` : "";
+      html += `<button type="button" class="${cls}" data-x="${x}" aria-pressed="${on}" aria-label="${name(x)}" ${answered ? "disabled" : ""}>${tileSVG(x)}${lab}</button>`;
+    }
+    p.innerHTML = `<span class="lab">${t("pickLab")}</span><div class="pk-row">${html}</div>`;
+    const row = p.querySelector(".pk-row");
+    const Wd = row.clientWidth || 320;
+    const gap = narrow() ? 5 : 8;
+    row.style.setProperty("--tw", Math.min(narrow() ? 40 : 56, (Wd - 8 * gap) / 9).toFixed(2) + "px");
+    row.style.setProperty("--gap", gap + "px");
   }
 
   function renderCTA() {
     const b = $("cta");
-    b.classList.remove("next");
+    b.className = "cta";
+    const play = prefs.play;
+    if (play === "ta" && ta.phase !== "run") {
+      $("ctaRow").hidden = false; b.disabled = false;
+      b.innerHTML = `${t(ta.phase === "done" ? "taAgain" : "taStart")}<span class="lab">${ta.phase === "done" ? "RETRY" : "GO"}</span>`;
+      return;
+    }
     if (!prob) { $("ctaRow").hidden = true; return; }
     $("ctaRow").hidden = false;
+    if (prob.ta && answered) {
+      const ok = ta.res[ta.res.length - 1];
+      b.disabled = true; b.classList.add(ok ? "flash-ok" : "flash-ng");
+      b.innerHTML = t(ok ? "taOk" : "taNg");
+      return;
+    }
     if (answered) {
       b.disabled = false; b.classList.add("next");
       const last = prob.daily != null && daily.i >= 10;
       b.innerHTML = `${t(last ? "ctaDailyEnd" : "ctaNext")}<kbd>ENTER</kbd>`;
+    } else if (isWaits()) {
+      b.disabled = !picked.size;
+      b.innerHTML = picked.size ? `${t("ctaCheck", picked.size)}<span class="lab">CHECK</span>` : `${t("ctaPickWaits")}<span class="lab dup">SELECT</span>`;
     } else if (sel >= 0) {
       b.disabled = false;
       b.innerHTML = `${t("ctaDiscard", name(handTiles()[sel]))}<span class="lab">DISCARD</span>`;
@@ -865,19 +1080,50 @@ html[lang="en"] .lab.dup { display: none; }
     }
   }
 
+  const info = (lab, val) => `<div class="info"><span class="i-lab">${lab}</span><b>${val}</b></div>`;
+  function renderInfo() {
+    if (isWaits()) {
+      const s = Math.floor(prob.base / 9);
+      $("meta").innerHTML = info(t("iShape"), t("chin")) + info(t("iCount"), t("n13")) + info(t("iSuit"), t("suitN")[s]) + info(t("iFind"), t("findAll"));
+      return;
+    }
+    const fourth = prob.reviewId ? info(t("iLeft"), t("qOf", reviews.length)) : info(t("iJudge"), t(prob.ta || prefs.judge === "uk" ? "ukS" : "twoS"));
+    $("meta").innerHTML = info(t("iAfter"), shLabel(prob.target)) +
+      info(t("iDiff"), prob.diff ? `<span class="num">${prob.diff}</span>` : "—") +
+      `<div class="info"><span class="i-lab">${t("iDora")}</span><b class="i-tile">${tileSVG(prob.ind)}</b></div>` + fourth;
+  }
+
+  function renderProgress() {
+    const pr = $("progress");
+    if (prefs.play === "daily" && prob) {
+      pr.hidden = false;
+      pr.innerHTML = `<div class="pr-head"><span class="lab acc">DAILY CHALLENGE</span><span class="num pr-n">${String(Math.min(daily.i + (answered ? 0 : 1), 10)).padStart(2, "0")}<small> / 10</small></span></div>${segsHTML(daily.res, daily.i)}`;
+    } else if (prefs.play === "ta" && ta.phase === "run") {
+      pr.hidden = false;
+      pr.innerHTML = `<div class="pr-head"><span class="lab acc">TIME ATTACK</span><span class="num pr-n">${String(Math.min(ta.i + 1, TA_N)).padStart(2, "0")}<small> / 10</small></span></div>${segsHTML(ta.res, ta.i)}`;
+    } else pr.hidden = true;
+  }
+
   function renderAll() {
     renderSeg("modes", prefs.play);
-    const isDaily = prefs.play === "daily";
-    $("dots").hidden = !isDaily || !prob;
-    if (isDaily) $("dots").innerHTML = dotsHTML().replace(/^<div class="dots">|<\/div>$/g, "") + `<span class="lab">${t("dailyQ", Math.min(daily.i + (answered ? 0 : 1), 10))}</span>`;
-    $("qHead").hidden = !prob;
+    renderProgress();
+    $("clock").hidden = !(prefs.play === "ta" && ta.phase === "run");
+    const showQ = !!prob;
+    $("qHead").hidden = !showQ;
+    $("meta").hidden = !showQ;
+    $("handPanel").classList.toggle("bare", !showQ);
+    $("handHead").hidden = !showQ;
     if (!prob) {
       $("meta").innerHTML = "";
       $("result").hidden = true;
+      $("hint").hidden = true;
+      $("picker").hidden = true;
       $("hand").classList.remove("answered");
-      if (isDaily && daily.i >= 10) {
+      $("hand").style.removeProperty("--tw");
+      if (prefs.play === "ta") $("hand").innerHTML = ta.phase === "done" ? taDoneHTML() : taReadyHTML();
+      else if (prefs.play === "daily" && daily.i >= 10) {
         const score = daily.res.filter(Boolean).length;
-        $("hand").innerHTML = `<div class="done"><span class="lab dup">DAILY CLEAR</span><b class="num">${score}<small>/10</small></b><h2 style="margin:0;font-size:20px">${t("doneTitle")}</h2>${daily.streak ? `<span class="done-streak">${t("doneStreak", daily.streak)}</span>` : ""}<p>${t("doneNext")}</p><button type="button" class="btn-line" id="toPractice">${t("toPractice")}</button></div>`;
+        $("hand").innerHTML = `<div class="done"><span class="lab dup">DAILY CLEAR</span><b class="num">${score}<small>/10</small></b><h2 class="done-h">${t("doneTitle")}</h2>${daily.streak ? `<span class="done-streak">${t("doneStreak", daily.streak)}</span>` : ""}<p>${t("doneNext")}</p><button type="button" class="btn-line" id="toPractice">${t("toPractice")}</button></div>`;
         $("toPractice").addEventListener("click", () => setPlay("new"));
       } else {
         $("hand").innerHTML = `<p class="msg">${t(prefs.play === "review" ? "noReview" : "genFail")}</p>`;
@@ -885,32 +1131,104 @@ html[lang="en"] .lab.dup { display: none; }
       renderCTA();
       return;
     }
-    $("dora").innerHTML = tileSVG(prob.ind);
-    $("meta").innerHTML = `<span class="chip">${t("after", shLabel(prob.target))}</span>` +
-      (prob.diff ? `<span class="chip">${t("diff")} <b>${prob.diff}</b></span>` : "") +
-      (prob.reviewId ? `<span class="chip">${t("revLeft", reviews.length)}</span>` : "");
+    $("qLab").textContent = isWaits() ? "FIND ALL WAITS" : "WHAT TO DISCARD";
+    $("qText").textContent = t(isWaits() ? "promptWaits" : "prompt");
+    renderInfo();
     renderHand();
+    renderPicker();
+    const hint = $("hint");
+    hint.hidden = isWaits() || (!!answered && !prob.ta);
+    hint.textContent = answered ? t("legend") : t(prob.ta ? "hintTa" : "hint");
     renderCTA();
-    if (answered) renderResult(false); else { $("result").hidden = true; $("result").innerHTML = ""; }
+    if (answered && !prob.ta) renderResult(false); else if (!answered) { $("result").hidden = true; $("result").innerHTML = ""; }
+  }
+
+  // ---------- タイムアタック ----------
+  function taReadyHTML() {
+    return `<div class="done ta-intro"><span class="lab acc">TIME ATTACK</span><h2 class="done-h">${t("taTitle")}</h2><p>${t("taDesc")}</p><p class="small">${t("taRule")}</p>${boardHTML(-1)}</div>`;
+  }
+  function taDoneHTML() {
+    const r = ta.record, rank = taBoard.indexOf(r);
+    const note = rank === 0 && taBoard.length > 1 ? t("taBest") : rank >= 0 ? t("taRank", rank + 1) : "";
+    const miss = ta.res.filter(v => !v).length;
+    return `<div class="done"><span class="lab acc">RESULT</span>
+      <div class="ta-score"><div><span class="lab">CORRECT</span><b class="num ok-c" id="taOkN">0<small>/10</small></b></div><div><span class="lab">TIME</span><b class="num">${fmtTime(r.ms)}</b></div></div>
+      ${segsHTML(ta.res, -1)}
+      ${note ? `<span class="done-streak">${note}</span>` : ""}
+      ${miss ? `<p class="small">${t("taRevAdd", miss)}</p>` : ""}
+      ${boardHTML(rank)}</div>`;
+  }
+  function boardHTML(hi) {
+    if (!taBoard.length) return "";
+    const cols = t("taCol");
+    const rows = taBoard.slice(0, 10).map((r, i) => `<tr class="${i === hi ? "me" : ""}"><td class="num">${i + 1}</td><td class="num">${r.ok}<small>/10</small></td><td class="num">${fmtTime(r.ms)}</td><td>${r.date.slice(5).replace("-", "/")}</td></tr>`).join("");
+    return `<div class="board"><span class="lab">${t("taBoard")}</span><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  function taElapsed() { return ta.acc + (ta.qStart != null ? performance.now() - ta.qStart : 0); }
+  function tickClock() {
+    cancelAnimationFrame(taRaf);
+    const loop = () => {
+      if (prefs.play !== "ta" || ta.phase !== "run") return;
+      $("clock").textContent = fmtTime(taElapsed());
+      taRaf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+  function taStart() {
+    ta = { phase: "run", i: 0, res: [], acc: 0, qStart: null };
+    newProblem();
+  }
+  function taFinish() {
+    ta.phase = "done";
+    cancelAnimationFrame(taRaf);
+    const rec = { ok: ta.res.filter(Boolean).length, ms: Math.round(ta.acc), date: today() };
+    taBoard.push(rec);
+    taBoard.sort((a, b) => b.ok - a.ok || a.ms - b.ms);
+    if (taBoard.length > 30) taBoard.length = 30;
+    ta.record = rec;
+    store.set("hailab-ta", taBoard);
+    prob = null; answered = null;
+    renderAll();
+    renderStats(false);
+    const el = $("taOkN");
+    if (el) {
+      const to = rec.ok;
+      if (reduceMotion()) el.innerHTML = `${to}<small>/10</small>`;
+      else {
+        const t0 = performance.now();
+        const step = now => { const k = Math.min(1, (now - t0) / 700); el.innerHTML = `${Math.round(to * (1 - Math.pow(1 - k, 3)))}<small>/10</small>`; if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
+    }
+    buzz([12, 60, 24]);
   }
 
   function setPlay(v) {
     prefs.play = v; store.set("nanikiru-prefs", prefs);
+    clearTimeout(taFlash); cancelAnimationFrame(taRaf);
+    if (v === "ta") { ta = { phase: "ready" }; prob = null; answered = null; $("app").classList.remove("fresh"); renderAll(); return; }
     newProblem();
   }
 
   function newProblem() {
-    answered = null; answeredIdx = -1; sel = -1; reviewNote = null;
+    answered = null; answeredIdx = -1; sel = -1; reviewNote = null; picked = new Set();
     clearTimeout(freshTimer); $("app").classList.remove("fresh");
     if (prefs.play === "daily") { syncDaily(); prob = daily.i < 10 ? dailyProblem(daily.i) : null; }
-    else prob = prefs.play === "review" ? fromReview() : generate(prefs.mode);
-    if (prob && !prob.ev) setTimeout(() => { if (prob && !prob.ev) prob.ev = evaluate(prob.c, prob.seen, true); }, 40);
+    else if (prefs.play === "review") prob = fromReview();
+    else if (prefs.play === "waits") prob = genWaits();
+    else if (prefs.play === "ta") { prob = generate("mix"); if (prob) prob.ta = true; }
+    else prob = generate(prefs.mode);
+    if (prob && !isWaits() && !prob.ev) {
+      const deep = !prob.ta;
+      setTimeout(() => { if (prob && !prob.ev) prob.ev = evaluate(prob.c, prob.seen, deep); }, 40);
+    }
     renderAll();
     if (prob) {
       const h = $("hand");
       h.classList.remove("deal"); void h.offsetWidth; h.classList.add("deal");
-      clearTimeout(dealTimer); dealTimer = setTimeout(() => h.classList.remove("deal"), 1000);
+      clearTimeout(dealTimer); dealTimer = setTimeout(() => h.classList.remove("deal"), 900);
     }
+    if (prob && prob.ta) { ta.qStart = performance.now(); tickClock(); }
     const top = $("stage").getBoundingClientRect().top;
     if (top < 0) window.scrollTo({ top: Math.max(0, window.scrollY + top - 80), behavior: reduceMotion() ? "auto" : "smooth" });
   }
@@ -927,11 +1245,38 @@ html[lang="en"] .lab.dup { display: none; }
     buzz(6);
   }
   function commit() {
-    if (answered || !prob || sel < 0) return;
+    if (answered || !prob) return;
+    if (isWaits()) { if (picked.size) answerWaits(); return; }
+    if (sel < 0) return;
     answer(handTiles()[sel], sel);
   }
 
+  function answerTa(d, idx) {
+    ta.acc += performance.now() - ta.qStart; ta.qStart = null;
+    if (!prob.ev) prob.ev = evaluate(prob.c, prob.seen, false);
+    answered = prob.ev.res.find(r => r.d === d);
+    answeredIdx = idx;
+    const ok = bestSet().some(r => r.d === d);
+    ta.res.push(ok);
+    if (!ok) {
+      const id = `${prob.c.join("")}-${prob.ind}-${prob.drawn}`;
+      const ex = reviews.find(r => r.id === id);
+      if (ex) ex.miss++;
+      else reviews.push({ id, c: prob.c.join(""), ind: prob.ind, drawn: prob.drawn, target: prob.target, miss: 1, last: Date.now() });
+      if (reviews.length > 200) reviews.shift();
+      store.set("nanikiru-review", reviews);
+    }
+    $("clock").textContent = fmtTime(ta.acc);
+    renderAll();
+    buzz(ok ? [10, 40, 16] : 14);
+    taFlash = setTimeout(() => {
+      ta.i++;
+      if (ta.i >= TA_N) taFinish(); else newProblem();
+    }, ok ? 520 : 1100);
+  }
+
   function answer(d, idx) {
+    if (prob.ta) { answerTa(d, idx); return; }
     if (!prob.ev) prob.ev = evaluate(prob.c, prob.seen, true);
     answered = prob.ev.res.find(r => r.d === d);
     answeredIdx = idx;
@@ -975,16 +1320,32 @@ html[lang="en"] .lab.dup { display: none; }
       }
     }
     store.set("nanikiru-review", reviews);
+    finishAnswer(ok);
+    renderStats(true);
+  }
+
+  function answerWaits() {
+    answered = true;
+    const W = new Set(prob.waits);
+    const ok = picked.size === W.size && [...picked].every(x => W.has(x));
+    prob.ok = ok;
+    wst.total++;
+    if (ok) { wst.ok++; wst.streak++; wst.best = Math.max(wst.best, wst.streak); } else wst.streak = 0;
+    store.set("hailab-waits", wst);
+    finishAnswer(ok);
+  }
+
+  function finishAnswer(ok) {
     const app = $("app");
     app.classList.remove("fresh"); void app.offsetWidth; app.classList.add("fresh");
     clearTimeout(freshTimer); freshTimer = setTimeout(() => app.classList.remove("fresh"), 2400);
     renderAll();
     renderResult(true);
-    renderStats(true);
     buzz(ok ? [12, 60, 24] : 14);
   }
 
   function renderResult(fresh) {
+    if (isWaits()) { renderWaitsResult(fresh); return; }
     const box = $("result");
     box.hidden = false;
     const { res, minS } = prob.ev;
@@ -1042,13 +1403,58 @@ html[lang="en"] .lab.dup { display: none; }
     }
   }
 
+  function renderWaitsResult(fresh) {
+    const box = $("result");
+    box.hidden = false;
+    const ok = prob.ok;
+    const W = new Set(prob.waits);
+    const list = xs => xs.map(name).join(t("sep"));
+    const miss = prob.waits.filter(x => !picked.has(x));
+    const wrong = [...picked].filter(x => !W.has(x)).sort((a, b) => a - b);
+    let msg = t("waitsAre", list(prob.waits), prob.waits.length);
+    if (miss.length) msg += t("waitsYouMiss", list(miss));
+    if (wrong.length) msg += t("waitsYouWrong", list(wrong));
+    const rows = prob.waits.map((x, i) => {
+      const a = Array(9).fill(0);
+      for (let k = 0; k < 9; k++) a[k] = prob.c[prob.base + k];
+      a[x - prob.base]++;
+      const g = decompose(a) || [];
+      let marked = false;
+      const groups = g.map(grp => `<span class="grp">${grp.map(k => {
+        const y = prob.base + k, mk = !marked && y === x && (marked = true);
+        return `<span class="gt${mk ? " win" : ""}">${tileSVG(y)}</span>`;
+      }).join("")}</span>`).join("");
+      return `<div class="w-row" style="--i:${i}"><span class="a-tile">${tileSVG(x)}</span><span class="w-main"><span class="a-top"><b>${t("waitWin", name(x))}</b><small>${t("waitLeft", 4 - prob.c[x])}</small>${picked.has(x) ? "" : `<span class="tag miss">MISS</span>`}</span><span class="w-groups">${groups}</span></span></div>`;
+    }).join("");
+    const rate = wst.total ? Math.round(wst.ok / wst.total * 100) + "%" : "—";
+    box.className = "result";
+    box.innerHTML = `
+      <div class="verdict ${ok ? "ok" : "ng"}">
+        <div class="v-word"><span class="lab dup">${ok ? "CORRECT" : "MISS"}</span><b>${t(ok ? "ok" : "ng")}</b></div>
+        <div class="v-score"><div><span class="lab">ACC</span><span class="num">${rate}</span></div><div><span class="lab">STREAK</span><span class="num" id="vStreak">${wst.streak}</span></div></div>
+      </div>
+      <p class="explain">${msg}<small>${t("waitsNote")}</small></p>
+      <div class="analysis w-list">${rows}</div>`;
+    if (fresh && ok && $("vStreak")) setTimeout(() => bump($("vStreak")), 400);
+  }
+
   // ---------- 操作 ----------
   $("hand").addEventListener("click", e => {
-    const b = e.target.closest(".tile");
+    const b = e.target.closest("button.tile");
     if (b && !b.disabled) select(Number(b.dataset.idx));
   });
+  $("picker").addEventListener("click", e => {
+    const b = e.target.closest("button.tile");
+    if (!b || b.disabled || answered) return;
+    const x = Number(b.dataset.x);
+    if (picked.has(x)) picked.delete(x); else picked.add(x);
+    b.classList.toggle("sel", picked.has(x)); b.setAttribute("aria-pressed", String(picked.has(x)));
+    renderCTA();
+    buzz(6);
+  });
   $("cta").addEventListener("click", () => {
-    if (answered) newProblem(); else commit();
+    if (prefs.play === "ta" && ta.phase !== "run") { taStart(); return; }
+    if (answered) { if (!prob.ta) newProblem(); } else commit();
   });
   $("result").addEventListener("click", e => {
     const row = e.target.closest(".a-row"); if (!row) return;
@@ -1081,7 +1487,7 @@ html[lang="en"] .lab.dup { display: none; }
   $("judgeSeg").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     prefs.judge = b.dataset.v; store.set("nanikiru-prefs", prefs); renderSeg("judgeSeg", prefs.judge);
-    if (answered) renderAll();
+    if (answered && !isWaits() && !(prob && prob.ta)) renderAll();
   });
   let resetTimer = null;
   $("resetBtn").addEventListener("click", () => {
@@ -1094,28 +1500,32 @@ html[lang="en"] .lab.dup { display: none; }
     clearTimeout(resetTimer);
     Object.assign(st, { total: 0, ok: 0, streak: 0, best: 0 });
     Object.assign(rt, { r: 1200, n: 0, hist: [] });
-    store.set("nanikiru-stats", st); store.set("hailab-rating", rt);
+    Object.assign(wst, { total: 0, ok: 0, streak: 0, best: 0 });
+    taBoard.length = 0;
+    store.set("nanikiru-stats", st); store.set("hailab-rating", rt); store.set("hailab-waits", wst); store.set("hailab-ta", taBoard);
     lastDelta = null; prevRating = rt.r;
     b.classList.remove("armed"); b.textContent = t("reset");
     renderStats(false);
+    if (prefs.play === "ta" && ta.phase !== "run") renderAll();
   });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && !$("sheetBack").hidden) { openSheet(false); return; }
     if (!$("sheetBack").hidden) return;
     if (e.key === "Enter" && !e.target.closest("button, summary, a")) {
       e.preventDefault();
-      if (answered) newProblem(); else commit();
+      if (prefs.play === "ta" && ta.phase !== "run") { taStart(); return; }
+      if (answered) { if (prob && !prob.ta) newProblem(); } else commit();
     }
   });
   let rz = null;
-  window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (prob) renderHand(); }, 120); });
+  window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (prob) { renderHand(); renderPicker(); } }, 120); });
 
   applyLang();
   renderSeg("modeSeg", prefs.mode);
   renderSeg("judgeSeg", prefs.judge);
   syncDaily();
   renderStats(false);
-  newProblem();
+  if (prefs.play === "ta") renderAll(); else newProblem();
 })();
 </script>
 </body>
