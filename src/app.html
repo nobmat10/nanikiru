@@ -176,6 +176,14 @@ html[lang="en"] .lab.dup { display: none; }
 .board td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
 .done .board td.num { font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--fg); }
 .done .board tr.me td.num { color: var(--lime); }
+.board td.nm { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board.nat { margin-top: 18px; }
+.board .small { margin: 4px 0 0; max-width: none; }
+.nat-form { display: flex; gap: 8px; }
+.nat-form input { flex: 1; min-width: 0; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 0 12px; font: inherit; font-size: 16px; }
+.nat-form input:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.btn-lime { height: 42px; padding: 0 14px; border-radius: 12px; background: var(--lime); color: var(--lime-ink); font-weight: 900; font-size: 13px; white-space: nowrap; }
+.btn-lime:disabled { opacity: .5; }
 .done .board td.num small { font-size: 10px; }
 .board td small { color: var(--sub); font-size: 10px; }
 .board tr.me td { color: var(--lime); }
@@ -787,11 +795,15 @@ html[lang="en"] .lab.dup { display: none; }
     waitsAre: "待ちは {0}（{1}種）。", waitsYouMiss: "見落とし：{0}。", waitsYouWrong: "待ちでない牌：{0}。",
     waitWin: "{0}で和了", waitLeft: "残り{0}枚", waitsNote: "自分で4枚使っている牌は待ちに数えません。分け方は一例です。",
     legend: "ライム枠＝最善、赤枠＝あなたの打牌",
-    taTitle: "タイムアタック", taDesc: "10問を解く時間と正解数で競います。順位は正解数が多い順、同じならタイムが速い順です。",
+    taTitle: "タイムアタック", taDesc: "10問を解く時間と正解数で競います。問題は毎日変わり、その日は全員同じ10問です。順位は正解数が多い順、同じならタイムが速い順です。",
     taRule: "判定は受け入れ枚数。レーティングは変わりません。間違えた問題は復習に入ります。",
     taStart: "スタート", taAgain: "もう一度挑戦", taOk: "正解", taNg: "不正解",
     taDone: "記録", taRank: "自己記録 {0}位", taBest: "自己ベスト更新", taBoard: "自己ランキング", taNone: "まだ記録がありません。",
     taRevAdd: "間違えた{0}問を復習に入れました。", taCol: ["順位", "正解", "タイム", "日付"],
+    natTitle: "今日の全国ランキング", natSoon: "全国ランキングは準備中です。", natPh: "ニックネーム", natSend: "全国ランキングに登録",
+    natNote: "ニックネームと記録が、ほかの利用者にも表示されます。", natOnce: "全国ランキングに出せるのは、その日1回目の記録だけです。",
+    natLoading: "読み込み中…", natErr: "ランキングを読み込めませんでした。", natEmpty: "今日の記録はまだありません。",
+    natCol: ["順位", "名前", "正解", "タイム"], natCount: "今日の参加 {0}人。", natMe: "あなたは{0}位。",
     aboutWaits: "多面待ちは、萬子・筒子・索子のどれか1種類だけで作った13枚の聴牌形です。待ちの牌をすべて選び、過不足なく選べたら正解です。",
   });
   Object.assign(I18N.en, {
@@ -805,11 +817,15 @@ html[lang="en"] .lab.dup { display: none; }
     waitsAre: "Waits: {0} ({1} kinds). ", waitsYouMiss: "Missed: {0}. ", waitsYouWrong: "Not a wait: {0}. ",
     waitWin: "Win on {0}", waitLeft: "{0} left", waitsNote: "A tile you already hold four of doesn't count as a wait. Each split shown is one example.",
     legend: "Lime = best, red = your discard",
-    taTitle: "Time attack", taDesc: "Solve 10 hands. Ranked by correct answers first, then by total time.",
+    taTitle: "Time attack", taDesc: "Solve 10 hands. The set changes daily and everyone gets the same 10. Ranked by correct answers first, then by total time.",
     taRule: "Judged by ukeire. Your rating doesn't change. Missed hands go to Review.",
     taStart: "Start", taAgain: "Try again", taOk: "Correct", taNg: "Miss",
     taDone: "Result", taRank: "#{0} in your records", taBest: "New personal best", taBoard: "Your ranking", taNone: "No records yet.",
     taRevAdd: "{0} missed hands added to Review.", taCol: ["#", "Correct", "Time", "Date"],
+    natTitle: "Today's global ranking", natSoon: "Global ranking is coming soon.", natPh: "Nickname (up to 12)", natSend: "Post to global ranking",
+    natNote: "Your nickname and result will be visible to other players.", natOnce: "Only your first run of the day counts for the global ranking.",
+    natLoading: "Loading…", natErr: "Couldn't load the ranking.", natEmpty: "No results yet today.",
+    natCol: ["#", "Name", "Correct", "Time"], natCount: "{0} players today. ", natMe: "You're #{0}.",
     aboutWaits: "Waits hands are 13-tile tenpai shapes built from a single suit. Pick every winning tile; you're correct only if you pick exactly the right set.",
   });
 
@@ -1124,7 +1140,7 @@ html[lang="en"] .lab.dup { display: none; }
 
   // ---------- タイムアタック ----------
   function taReadyHTML() {
-    return `<div class="done ta-intro"><span class="lab acc">TIME ATTACK</span><h2 class="done-h">${t("taTitle")}</h2><p>${t("taDesc")}</p><p class="small">${t("taRule")}</p>${boardHTML(-1)}</div>`;
+    return `<div class="done ta-intro"><span class="lab acc">TIME ATTACK</span><h2 class="done-h">${t("taTitle")}</h2><p>${t("taDesc")}</p><p class="small">${t("taRule")}</p>${natHTML()}${boardHTML(-1)}</div>`;
   }
   function taDoneHTML() {
     const r = ta.record, rank = taBoard.indexOf(r);
@@ -1135,6 +1151,7 @@ html[lang="en"] .lab.dup { display: none; }
       ${segsHTML(ta.res, -1)}
       ${note ? `<span class="done-streak">${note}</span>` : ""}
       ${miss ? `<p class="small">${t("taRevAdd", miss)}</p>` : ""}
+      ${natHTML()}
       ${boardHTML(rank)}</div>`;
   }
   function boardHTML(hi) {
@@ -1143,6 +1160,58 @@ html[lang="en"] .lab.dup { display: none; }
     const rows = taBoard.slice(0, 10).map((r, i) => `<tr class="${i === hi ? "me" : ""}"><td class="num">${i + 1}</td><td class="num">${r.ok}<small>/10</small></td><td class="num">${fmtTime(r.ms)}</td><td>${r.date.slice(5).replace("-", "/")}</td></tr>`).join("");
     return `<div class="board"><span class="lab">${t("taBoard")}</span><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
+  // ---------- 全国ランキング ----------
+  // 問題は日付から決まるので、同じ日なら全員が同じ10問。全国の順位は各自その日1回目の記録だけで決める
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8790" : "";
+  const device = (() => {
+    let d = store.get("hailab-device", "");
+    if (!/^[a-z0-9]{8,40}$/.test(d)) { d = Array.from({ length: 20 }, () => "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)]).join(""); store.set("hailab-device", d); }
+    return d;
+  })();
+  let nat = { date: "", data: null, state: "idle" }; // idle | loading | ok | error
+  function natLoad(force) {
+    if (!API) return;
+    const date = today();
+    if (!force && nat.date === date && (nat.state === "loading" || nat.state === "ok")) return;
+    nat = { date, data: null, state: "loading" };
+    fetch(`${API}/ta?date=${date}&device=${device}`).then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => { nat = { date, data: d, state: "ok" }; natPaint(); })
+      .catch(() => { nat = { date, data: null, state: "error" }; natPaint(); });
+  }
+  function natPaint() { const el = $("natBox"); if (el) el.outerHTML = natHTML(); }
+  function natHTML() {
+    if (!API) return `<div class="board nat" id="natBox"><span class="lab">${t("natTitle")}</span><p class="small">${t("natSoon")}</p></div>`;
+    let body = "";
+    const canSubmit = ta.phase === "done" && ta.first && !ta.submitted;
+    if (canSubmit) {
+      body += `<form class="nat-form" id="natForm"><input id="natName" maxlength="12" autocomplete="nickname" placeholder="${t("natPh")}" value="${(store.get("hailab-name", "") || "").replace(/"/g, "")}"><button type="submit" class="btn-lime" id="natSend">${t("natSend")}</button></form><p class="small">${t("natNote")}</p>`;
+    } else if (ta.phase === "done" && !ta.first) body += `<p class="small">${t("natOnce")}</p>`;
+    if (nat.state === "loading") body += `<p class="small">${t("natLoading")}</p>`;
+    else if (nat.state === "error") body += `<p class="small">${t("natErr")}</p>`;
+    else if (nat.state === "ok") {
+      const d = nat.data, cols = t("natCol");
+      if (!d.top.length) body += `<p class="small">${t("natEmpty")}</p>`;
+      else {
+        const esc = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+        const meIn = d.me && d.me.rank <= d.top.length;
+        const rows = d.top.map((r, i) => `<tr class="${meIn && d.me.rank === i + 1 ? "me" : ""}"><td class="num">${i + 1}</td><td class="nm">${esc(r.name)}</td><td class="num">${r.ok}<small>/10</small></td><td class="num">${fmtTime(r.ms)}</td></tr>`).join("");
+        const meRow = d.me && !meIn ? `<tr class="me"><td class="num">${d.me.rank}</td><td class="nm">${esc(d.me.name)}</td><td class="num">${d.me.ok}<small>/10</small></td><td class="num">${fmtTime(d.me.ms)}</td></tr>` : "";
+        body += `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows}${meRow}</tbody></table><p class="small">${t("natCount", d.total)}${d.me ? t("natMe", d.me.rank) : ""}</p>`;
+      }
+    }
+    return `<div class="board nat" id="natBox"><span class="lab">${t("natTitle")}</span>${body}</div>`;
+  }
+  function natSubmit(e) {
+    e.preventDefault();
+    const name = ($("natName").value || "").trim().slice(0, 12);
+    store.set("hailab-name", name);
+    $("natSend").disabled = true;
+    fetch(`${API}/ta`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: ta.date, device, name, picks: ta.picks, ms: Math.round(ta.acc) }) })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => { ta.submitted = true; nat = { date: ta.date, data: d, state: "ok" }; natPaint(); })
+      .catch(() => { ta.submitted = false; nat.state = "error"; natPaint(); });
+  }
+
   function taElapsed() { return ta.acc + (ta.qStart != null ? performance.now() - ta.qStart : 0); }
   function tickClock() {
     cancelAnimationFrame(taRaf);
@@ -1154,13 +1223,15 @@ html[lang="en"] .lab.dup { display: none; }
     loop();
   }
   function taStart() {
-    ta = { phase: "run", i: 0, res: [], acc: 0, qStart: null };
+    const date = today();
+    ta = { phase: "run", i: 0, res: [], picks: [], acc: 0, qStart: null, date, first: store.get("hailab-ta-first", "") !== date };
     newProblem();
   }
   function taFinish() {
     ta.phase = "done";
     cancelAnimationFrame(taRaf);
-    const rec = { ok: ta.res.filter(Boolean).length, ms: Math.round(ta.acc), date: today() };
+    const rec = { ok: ta.res.filter(Boolean).length, ms: Math.round(ta.acc), date: ta.date };
+    store.set("hailab-ta-first", ta.date); // 全国に出せるのはその日1回目の記録だけ
     taBoard.push(rec);
     taBoard.sort((a, b) => b.ok - a.ok || a.ms - b.ms);
     if (taBoard.length > 30) taBoard.length = 30;
@@ -1169,6 +1240,7 @@ html[lang="en"] .lab.dup { display: none; }
     prob = null; answered = null;
     renderAll();
     renderStats(false);
+    natLoad(true);
     const el = $("taOkN");
     if (el) {
       const to = rec.ok;
@@ -1185,7 +1257,7 @@ html[lang="en"] .lab.dup { display: none; }
   function setPlay(v) {
     prefs.play = v; store.set("nanikiru-prefs", prefs);
     clearTimeout(taFlash); cancelAnimationFrame(taRaf);
-    if (v === "ta") { ta = { phase: "ready" }; prob = null; answered = null; $("app").classList.remove("fresh"); renderAll(); return; }
+    if (v === "ta") { ta = { phase: "ready" }; prob = null; answered = null; $("app").classList.remove("fresh"); renderAll(); natLoad(true); return; }
     newProblem();
   }
 
@@ -1195,7 +1267,12 @@ html[lang="en"] .lab.dup { display: none; }
     if (prefs.play === "daily") { syncDaily(); prob = daily.i < 10 ? dailyProblem(daily.i) : null; }
     else if (prefs.play === "review") prob = fromReview();
     else if (prefs.play === "waits") prob = genWaits();
-    else if (prefs.play === "ta") { prob = generate("mix"); if (prob) prob.ta = true; }
+    else if (prefs.play === "ta") {
+      // その日のタイムアタックは全員同じ10問（日付と問題番号から決まる乱数）
+      RNG = seeded(`hailab-ta-${ta.date}-${ta.i}`);
+      try { prob = generate("mix"); } finally { RNG = Math.random; }
+      if (prob) prob.ta = true;
+    }
     else prob = generate(prefs.mode);
     if (prob && !isWaits() && !prob.ev) {
       const deep = !prob.ta;
@@ -1236,7 +1313,7 @@ html[lang="en"] .lab.dup { display: none; }
     answered = prob.ev.res.find(r => r.d === d);
     answeredIdx = idx;
     const ok = bestSet().some(r => r.d === d);
-    ta.res.push(ok);
+    ta.res.push(ok); ta.picks.push(d);
     if (!ok) {
       const id = `${prob.c.join("")}-${prob.ind}-${prob.drawn}`;
       const ex = reviews.find(r => r.id === id);
@@ -1422,6 +1499,7 @@ html[lang="en"] .lab.dup { display: none; }
     const b = e.target.closest("button.tile");
     if (b && !b.disabled) select(Number(b.dataset.idx));
   });
+  $("hand").addEventListener("submit", e => { if (e.target.id === "natForm") natSubmit(e); });
   $("picker").addEventListener("click", e => {
     const b = e.target.closest("button.tile");
     if (!b || b.disabled || answered) return;
@@ -1490,7 +1568,7 @@ html[lang="en"] .lab.dup { display: none; }
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && !$("sheetBack").hidden) { openSheet(false); return; }
     if (!$("sheetBack").hidden) return;
-    if (e.key === "Enter" && !e.target.closest("button, summary, a")) {
+    if (e.key === "Enter" && !e.target.closest("button, summary, a, input")) {
       e.preventDefault();
       if (prefs.play === "ta" && ta.phase !== "run") { taStart(); return; }
       if (answered) { if (prob && !prob.ta) newProblem(); } else commit();
@@ -1504,6 +1582,6 @@ html[lang="en"] .lab.dup { display: none; }
   renderSeg("judgeSeg", prefs.judge);
   syncDaily();
   renderStats(false);
-  if (prefs.play === "ta") renderAll(); else newProblem();
+  if (prefs.play === "ta") { renderAll(); natLoad(true); } else newProblem();
 })();
 </script>
